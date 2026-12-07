@@ -41,6 +41,8 @@ h1 span { color: var(--red); }
 
 .text { max-width: 680px; margin: 36px auto 40px; font-size: 1.05rem; }
 .text p { margin: 0 0 1.1em; }
+.text a, .gallery figcaption a { border-bottom: 1px solid var(--red); transition: color .15s; }
+.text a:hover, .gallery figcaption a:hover { color: var(--red); }
 
 .facts {
   max-width: 680px;
