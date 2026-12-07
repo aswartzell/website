@@ -57,7 +57,7 @@ YEAR is the year the work was done, or the year it started for multi-year work.
   - an uppercase title ending in a red period: `<h1>Title<span>.</span></h1>`
   - a lead image and a few paragraphs of text
   - a facts list (`<dl class="facts">`: Program, Team, Architect of record, Duration, Status…)
-  - a captioned gallery, newest-first previous/next links, and the footer
+  - a captioned gallery and the footer (no previous/next links; the résumé is the index)
 - **Homepage:**
   - **Header:** the name heading is small and has no period. LinkedIn is in the top bar; no GitHub link.
   - **Bio:** third person, "more than two decades" of experience. Pickard Chilton is linked in the body text
@@ -88,9 +88,8 @@ YEAR is the year the work was done, or the year it started for multi-year work.
    - Portrait and square images pair up two per row.
    - A leftover single portrait or square image gets `class="solo"`.
    - Use `<h2>` inside the gallery to divide it into sections (see `2009/algorithmic-design-research/`).
-4. Update the previous/next pager links on this page and its neighbours. The order is newest first.
-5. Link the new page from the résumé in `index.html`.
-6. Run `python3 tools/cachebust.py`, screenshot desktop (1280px) and phone (390px) widths, and check for console errors.
+4. Link the new page from the résumé in `index.html`.
+5. Run `python3 tools/cachebust.py`, screenshot desktop (1280px) and phone (390px) widths, and check for console errors.
 
 ### A paper or book as a flipbook
 1. Copy `2010/telepresence/` as a template: a landing page, a `paper/` folder and the PDF.

@@ -85,20 +85,6 @@ h2 {
 .gallery .wide img { max-height: 82vh; width: auto; max-width: 100%; margin: 0 auto; }
 .gallery .wide figcaption { text-align: center; }
 
-.pager {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 22px 0;
-  border-top: 1px solid var(--line);
-  margin-bottom: 40px;
-  font-size: .9rem;
-}
-.pager a { display: block; max-width: 48%; }
-.pager small { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.pager a:hover b { color: var(--red); }
-.pager b { font-weight: 600; transition: color .15s; }
-.pager .next { text-align: right; margin-left: auto; }
 
 footer { padding: 0 0 40px; color: var(--muted); font-size: .8rem; text-align: center; }
 
