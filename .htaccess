@@ -1,0 +1,14 @@
+# Old WordPress URLs -> new single page
+RewriteEngine On
+RewriteRule ^(about|photography|instagram|twitter-timeline)/?$ / [R=301,L]
+RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php|wp-json)(/.*)?$ - [R=410,L]
+
+# Don't serve repo metadata
+RedirectMatch 404 /\.git
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+</IfModule>
