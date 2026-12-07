@@ -67,6 +67,7 @@ YEAR is the year the work was done, or the year it started for multi-year work.
   Academic projects are listed under their school. The Telepresence essay is under "Publications and writing",
   described as an essay, because it was not published.
 - **Copyright:** the footer on work done at Pickard Chilton reads `© YEAR Pickard Chilton`.
+  Group projects (a Team or "In collaboration with" line in the facts) read `© YEAR Andrew J. Swartzell et al.`
   Everything else reads `© YEAR Andrew J. Swartzell`. The homepage footer shows the current year via script.
 - **Image credits:** gallery captions credit their source in parentheses: (AJS) for Andrew's own work,
   (Pickard Chilton), (Payne/Rowlett), (ImageFiction) and so on. Leave out other people's precedent images.
