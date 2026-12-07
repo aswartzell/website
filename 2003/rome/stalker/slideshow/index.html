@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stalker · Slideshow · Andrew J. Swartzell</title>
+  <meta name="description" content="The Stalker slideshow: 270 slides from a day-long walk across Rome, from Via Libetta to Corviale, 3 November 2003.">
+  <meta property="og:title" content="Stalker · Slideshow">
+  <meta property="og:image" content="https://aswartzell.net/2003/rome/stalker/img/s250.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="viewer.css?v=b85e655d">
+</head>
+<body>
+  <header class="top">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a class="home" href="/">aswartzell.net</a><span aria-hidden="true">/</span><a class="home up" href="../">Stalker</a>
+    </nav>
+    <div class="title">
+      <h1>Stalker<span>.</span></h1>
+      <p>Rome &middot; 3 November 2003</p>
+    </div>
+    <label class="stops">
+      <span class="sr">Go to stop</span>
+      <select id="stops" aria-label="Go to stop"></select>
+    </label>
+  </header>
+
+  <main class="stage" id="stage">
+    <img id="slide" src="../img/s001.webp" width="1280" height="960" alt="Slide 1">
+    <button class="hit prev" id="hit-prev" aria-label="Previous slide" tabindex="-1"></button>
+    <button class="hit next" id="hit-next" aria-label="Next slide" tabindex="-1"></button>
+  </main>
+
+  <nav class="controls" aria-label="Slide controls">
+    <button id="prev" aria-label="Previous slide">&#8592;</button>
+    <button id="play" aria-label="Play" title="Play">&#9654;</button>
+    <input id="scrub" type="range" min="1" max="270" value="1" aria-label="Go to slide">
+    <span id="label" aria-live="polite">1 / 270</span>
+    <button id="next" aria-label="Next slide">&#8594;</button>
+    <span class="sep"></span>
+    <button id="fs" aria-label="Full screen" title="Full screen">&#x26F6;</button>
+  </nav>
+
+  <script src="viewer.js?v=87cf8069"></script>
+</body>
+</html>
