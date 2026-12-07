@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sound Space · Undergraduate Thesis, 2005 · Andrew J. Swartzell</title>
+  <meta name="description" content="Sound Space: a Dominican convent in lower Manhattan designed around sound, silence and noise. Undergraduate architecture thesis, Penn State, Spring 2005.">
+  <meta property="og:title" content="Sound Space · Undergraduate Thesis, 2005">
+  <meta property="og:description" content="A Dominican convent in lower Manhattan designed around sound, silence and noise.">
+  <meta property="og:image" content="https://aswartzell.net/2005/thesis/assets/hero.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --fg: #1d1d1d; --muted: #7a766f; --line: #e4e2dd; --red: #b0242e; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--fg);
+      font: 300 1rem/1.75 "Poppins", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+    .top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+    .top a, .eyebrow {
+      font-size: .76rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .top a:hover { color: var(--fg); }
+
+    header.intro { padding: 56px 0 8px; text-align: center; }
+    .eyebrow { margin: 0 0 10px; }
+    h1 {
+      margin: 0;
+      font-weight: 600;
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      letter-spacing: .04em;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    h1 span { color: var(--red); }
+    .byline { margin: 10px 0 0; color: var(--muted); font-size: .95rem; }
+
+    .hero { margin: 36px auto 8px; }
+    .hero img { display: block; width: 100%; height: auto; }
+
+    .abstract {
+      max-width: 680px;
+      margin: 28px auto 64px;
+      font-size: 1.05rem;
+    }
+    .abstract p { margin: 0 0 1.1em; }
+
+    h2 {
+      margin: 0 0 22px;
+      font-weight: 400;
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 34px;
+      margin-bottom: 40px;
+    }
+    .card { display: block; }
+    .card .img {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #f4f3f0;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .06);
+    }
+    .card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .card.contain img { object-fit: contain; padding: 6%; background: #fff; }
+    .card:hover img, .card:focus-visible img { transform: scale(1.04); }
+    .card h3 {
+      margin: 16px 0 4px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: baseline;
+      gap: .5em;
+    }
+    .card h3::after { content: "→"; color: var(--red); transition: transform .2s; }
+    .card:hover h3::after { transform: translateX(4px); }
+    .card p { margin: 0; font-size: .9rem; line-height: 1.6; color: var(--muted); }
+    .card .note { margin-top: 6px; font-size: .78rem; font-style: italic; }
+    .card:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
+
+    .download {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      align-items: center;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 64px;
+      font-size: .95rem;
+    }
+    .download a {
+      border: 1px solid var(--fg);
+      padding: 6px 16px;
+      border-radius: 3px;
+      font-size: .8rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: background .15s, color .15s;
+    }
+    .download a:hover { background: var(--fg); color: #fff; }
+    .download span { color: var(--muted); }
+
+    footer { padding: 0 0 40px; color: var(--muted); font-size: .8rem; text-align: center; }
+
+    @media (max-width: 800px) {
+      .cards { grid-template-columns: 1fr; gap: 40px; }
+      header.intro { padding-top: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top">
+      <a href="/">aswartzell.net</a>
+      <a href="thesis_book.pdf" download>PDF</a>
+    </nav>
+
+    <header class="intro">
+      <p class="eyebrow">Undergraduate Thesis &middot; Penn State &middot; Spring 2005</p>
+      <h1>Sound Space<span>.</span></h1>
+      <p class="byline">Andrew J. Swartzell</p>
+    </header>
+
+    <figure class="hero" style="margin-left:0;margin-right:0">
+      <img src="assets/hero.webp" width="2000" height="604"
+           alt="Four cut-away models of the convent in red, showing the sanctuary, chapel, cells and refectory">
+    </figure>
+
+    <section class="abstract">
+      <p>Sound Space is a Dominican convent on an open lot on Grand Street, between Varick Street and
+        Sixth Avenue in lower Manhattan, half a block from the entrance to the Holland Tunnel. The thesis
+        treats architecture as something heard as well as seen, setting the silence of monastic life
+        against the noise of the city around it.</p>
+      <p>Each space is tied to an activity in the Constitution of the Dominican Order and shaped around
+        the sound that activity calls for: a sanctuary tuned for speech, a reverberant chapel for the
+        plainsong of the Liturgy of the Hours, and cells and a refectory that stay connected to the city.
+        The circulation wraps around these rooms as an inverted cloister, doubling as an acoustic buffer
+        between the street and the spaces reserved for worship.</p>
+      <p>For the final review, the project was presented digitally in sight and sound, choreographed to a
+        choral performance rather than literal recordings of each room.</p>
+    </section>
+
+    <h2>Explore the project</h2>
+    <div class="cards">
+      <a class="card" href="paper/">
+        <div class="img"><img src="assets/paper.webp" loading="lazy" alt="Spread from the thesis book showing a section through the sanctuary, chapel and cells"></div>
+        <h3>The book</h3>
+        <p>The 19-page thesis book in a page-turning viewer: the four essays, precedents, site, sketches and final drawings.</p>
+      </a>
+      <a class="card" href="webview/">
+        <div class="img"><img src="assets/webview.webp" loading="lazy" alt="Plan with section lines over wireframe massing of the convent"></div>
+        <h3>Web presentation</h3>
+        <p>The original 2005 interactive drawing set. Hover over the plan to bring up sections, elevations and interior views.</p>
+        <p class="note">Built for a desktop browser and mouse.</p>
+      </a>
+      <a class="card" href="immersive/">
+        <div class="img"><img src="assets/immersive.webp" loading="lazy" alt="Rendered interior of the sanctuary with timber slats and a red wall"></div>
+        <h3>Immersive presentation</h3>
+        <p>The same presentation at full scale, on black, with full-resolution drawings and renderings.</p>
+        <p class="note">Built for a large desktop screen and mouse.</p>
+      </a>
+    </div>
+
+    <div class="download">
+      <a href="thesis_book.pdf" download>Download PDF</a>
+      <span>Thesis book &middot; 19 pages &middot; 2.4&nbsp;MB</span>
+    </div>
+
+    <footer>&copy; 2005 Andrew J. Swartzell</footer>
+  </div>
+</body>
+</html>
