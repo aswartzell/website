@@ -13,6 +13,26 @@ Every file in the repo is served as it is.
 - `.htaccess` holds the redirects for old WordPress URLs, a 410 for `wp-admin` and friends, the custom 404,
   caching headers, and 404s for `/.git`, `/tools`, `README.md` and `CLAUDE.md`.
 
+## Merging when other sessions have changed `main`
+
+Several sessions may work on this site at once, each on its own branch. Before pushing to `main`:
+
+1. `git fetch origin main`. If `main` has commits your branch lacks, merge `origin/main` into your branch;
+   never force-push `main`.
+2. Resolve conflicts hunk by hunk. Never take one side of a whole file (`git checkout --ours/--theirs`)
+   for a page both sides edited: it silently throws away the other session's work.
+   Most conflicts here are only the `?v=` stamps on stylesheet links: take either side, then re-run
+   `python3 tools/cachebust.py`.
+3. After merging, compare each page against both parents, e.g.
+   `git diff <main-before> HEAD -- <page>` and `git diff <your-branch-before> HEAD -- <page>`.
+   Every difference should be one you or the other session meant to make. Check in particular that
+   figures, videos and sections added on either side are still there (`grep -c` for their file names).
+4. Screenshot the pages both sides touched, then push.
+
+This has gone wrong before: a merge replaced `2010/experimental-fabrication/index.html` with an older copy,
+and the page lost its lead video and slip-cast photos until they were restored from history.
+If something seems to be missing, `git log -p -- <page>` shows where it was added and which commit dropped it.
+
 ## Cache busting
 
 Run `python3 tools/cachebust.py` after changing any `.css` or `.js` file, and commit the result.
@@ -57,7 +77,7 @@ YEAR is the year the work was done, or the year it started for multi-year work.
   - an uppercase title ending in a red period: `<h1>Title<span>.</span></h1>`
   - a lead image and a few paragraphs of text
   - a facts list (`<dl class="facts">`: Program, Team, Architect of record, Duration, Status…)
-  - a captioned gallery, newest-first previous/next links, and the footer
+  - a captioned gallery and the footer (no previous/next links; the résumé is the index)
 - **Homepage:**
   - **Header:** the name heading is small and has no period. LinkedIn is in the top bar; no GitHub link.
   - **Bio:** third person, "more than two decades" of experience. Pickard Chilton is linked in the body text
@@ -89,9 +109,8 @@ YEAR is the year the work was done, or the year it started for multi-year work.
    - Portrait and square images pair up two per row.
    - A leftover single portrait or square image gets `class="solo"`.
    - Use `<h2>` inside the gallery to divide it into sections (see `2009/algorithmic-design-research/`).
-4. Update the previous/next pager links on this page and its neighbours. The order is newest first.
-5. Link the new page from the résumé in `index.html`.
-6. Run `python3 tools/cachebust.py`, screenshot desktop (1280px) and phone (390px) widths, and check for console errors.
+4. Link the new page from the résumé in `index.html`.
+5. Run `python3 tools/cachebust.py`, screenshot desktop (1280px) and phone (390px) widths, and check for console errors.
 
 ### A paper or book as a flipbook
 1. Copy `2010/telepresence/` as a template: a landing page, a `paper/` folder and the PDF.
