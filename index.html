@@ -12,7 +12,7 @@
   <meta property="og:description" content="Architect and Director of Design Computing at Pickard Chilton.">
   <meta property="og:url" content="https://aswartzell.net/">
   <meta property="og:image" content="https://aswartzell.net/assets/portrait.jpg">
-  <meta name="theme-color" content="#14171a">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,33 +20,37 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <main class="card">
-    <picture class="portrait">
-      <source srcset="assets/portrait.webp" type="image/webp">
-      <img src="assets/portrait.jpg" alt="Portrait of Andrew J. Swartzell" width="240" height="240">
-    </picture>
+  <div class="wrap">
+    <nav class="top">
+      <a href="/">aswartzell.net</a>
+      <a href="https://www.linkedin.com/in/aswartzell" rel="noopener me" target="_blank">LinkedIn</a>
+    </nav>
 
-    <div class="text">
-      <h1>Andrew J. Swartzell</h1>
-      <p class="role">Senior Associate &middot; Director of Design Computing<br>
+    <header class="intro">
+      <p class="eyebrow">Architect &middot; Design Computing</p>
+      <h1>Andrew J. Swartzell<span>.</span></h1>
+      <p class="byline">Senior Associate &middot; Director of Design Computing &middot;
         <a href="https://pickardchilton.com" rel="noopener" target="_blank">Pickard Chilton</a>, New Haven, CT</p>
+    </header>
 
-      <p>Andrew is an architect working where design and computation meet. At Pickard Chilton he
-        leads design computing, building the tools, workflows and data that help project teams explore
-        more options, make better-informed decisions and deliver complex buildings with confidence.</p>
+    <section class="about">
+      <picture class="portrait">
+        <source srcset="assets/portrait.webp" type="image/webp">
+        <img src="assets/portrait.jpg" alt="Portrait of Andrew J. Swartzell" width="220" height="220">
+      </picture>
+      <div class="bio">
+        <p>Andrew is an architect working where design and computation meet. At Pickard Chilton he
+          leads design computing, building the tools, workflows and data that help project teams explore
+          more options, make better-informed decisions and deliver complex buildings with confidence.</p>
+        <p>Across more than two decades of practice he has worked on every project phase and a wide
+          range of building types, from early massing studies and performance analysis through
+          documentation and delivery. He is most interested in the space where good software makes for
+          better architecture.</p>
+      </div>
+    </section>
 
-      <p>Across more than two decades of practice he has worked on every project phase and a wide
-        range of building types, from early massing studies and performance analysis through
-        documentation and delivery. He is most interested in the space where good software makes for
-        better architecture.</p>
-
-      <p class="links">
-        <a href="https://www.linkedin.com/in/aswartzell" rel="noopener me" target="_blank">LinkedIn</a>
-      </p>
-    </div>
-  </main>
-
-  <footer>&copy; <span id="y">2026</span> Andrew J. Swartzell</footer>
+    <footer>&copy; <span id="y">2026</span> Andrew J. Swartzell</footer>
+  </div>
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>
