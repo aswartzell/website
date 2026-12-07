@@ -35,7 +35,7 @@ a { color: inherit; text-decoration: none; }
 .title h1 { margin: 0; font-weight: 600; font-size: 1.35rem; letter-spacing: .04em; text-transform: uppercase; }
 .title h1 span { color: var(--red); }
 .title p { margin: 0; font-size: .78rem; color: var(--muted); }
-.stops { justify-self: end; }
+.right { justify-self: end; display: flex; align-items: center; gap: 16px; }
 .stops select {
   font: 300 .78rem/1.4 "Poppins", system-ui, sans-serif;
   color: var(--fg);
@@ -110,5 +110,5 @@ a { color: inherit; text-decoration: none; }
   .controls { gap: 6px; padding: 6px 10px 14px; flex-wrap: wrap; }
   #scrub { order: 9; width: 100%; }
   #label { min-width: 0; flex: 1; }
-  .sep, #fs { display: none; }
+  .sep, #fs, .map { display: none; }
 }
