@@ -37,6 +37,8 @@ a { color: inherit; text-decoration: none; }
   transition: color .15s;
 }
 .home:hover, .dl:hover { color: var(--fg); }
+.crumbs { display: flex; align-items: baseline; gap: .55em; min-width: 0; white-space: nowrap; }
+.crumbs span { color: #c9c6c0; font-size: .78rem; }
 .dl { justify-self: end; border: 1px solid #d4d2cd; padding: 4px 12px; border-radius: 3px; }
 .title { text-align: center; }
 .title h1 {
@@ -235,6 +237,9 @@ a { color: inherit; text-decoration: none; }
   .title p { font-size: .68rem; }
   .controls { gap: 8px; }
   .sep, #grid { display: none; }
+  /* on phones the breadcrumb is just a back link to the project page */
+  .crumbs .home:first-child, .crumbs span { display: none; }
+  .crumbs .up::before { content: "\2190\00a0"; }
 }
 
 @media (prefers-reduced-motion: reduce) {
