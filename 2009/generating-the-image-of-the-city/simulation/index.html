@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulation &middot; Generating the Image of the City &middot; 2009</title>
+  <meta name="description" content="The nine Processing sketches from Generating the Image of the City (2009), running in the browser: Lynch's elements of the city and six city forms grown from simple agents.">
+  <link rel="canonical" href="https://aswartzell.net/2009/generating-the-image-of-the-city/simulation/">
+  <meta property="og:title" content="Simulation &middot; Generating the Image of the City &middot; 2009">
+  <meta property="og:description" content="The nine Processing sketches from Generating the Image of the City (2009), running in the browser.">
+  <meta property="og:image" content="https://aswartzell.net/2009/generating-the-image-of-the-city/img/emergent.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --fg: #1d1d1d; --muted: #7a766f; --line: #e4e2dd; --red: #b0242e; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--fg);
+      font: 300 .9rem/1.6 "Poppins", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; text-decoration: none; }
+    .top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 28px; gap: 20px;
+    }
+    .top a, .top span {
+      font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    }
+    .top a:hover { color: var(--fg); }
+    .crumbs { display: flex; align-items: baseline; gap: .55em; white-space: nowrap; min-width: 0; }
+    .crumbs a { overflow: hidden; text-overflow: ellipsis; }
+    .top .crumbs .slash { color: #c9c6c0; }
+    .viewer { position: relative; flex: 1; min-height: 0; }
+    #stage { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+    .panel {
+      position: absolute; top: 12px; left: 28px;
+      background: rgba(255, 255, 255, .92);
+      border: 1px solid var(--line);
+      padding: 14px 18px 12px;
+      max-height: calc(100% - 24px);
+      overflow: auto;
+      font-size: .82rem;
+    }
+    .panel summary {
+      cursor: pointer; list-style: none;
+      font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+    }
+    .panel summary::-webkit-details-marker { display: none; }
+    .panel summary::after { content: " +"; }
+    .panel[open] summary::after { content: " –"; }
+    .group {
+      margin: 12px 0 4px; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+    }
+    .panel label { display: flex; align-items: center; gap: 8px; cursor: pointer; line-height: 1.9; white-space: nowrap; }
+    .panel input { accent-color: var(--red); margin: 0; }
+    .panel .source { display: block; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: .76rem; color: var(--muted); }
+    .panel .source:hover { color: var(--fg); }
+    .tools { position: absolute; right: 28px; top: 12px; display: flex; gap: 8px; }
+    .tools button {
+      font: inherit; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+      background: rgba(255, 255, 255, .92); color: var(--fg);
+      border: 1px solid var(--fg); border-radius: 3px; padding: 5px 12px; cursor: pointer;
+    }
+    .tools button:hover { background: var(--fg); color: #fff; }
+    .tools button[hidden] { display: none; }
+    .count {
+      position: absolute; right: 28px; top: 50px; margin: 0; padding: 0 4px; background: rgba(255, 255, 255, .92);
+      font-size: .76rem; color: var(--muted); font-variant-numeric: tabular-nums; pointer-events: none;
+    }
+    .hint {
+      position: absolute; left: 50%; bottom: 14px; margin: 0; transform: translateX(-50%);
+      max-width: calc(100% - 24px); padding: 2px 12px; text-align: center;
+      background: rgba(255, 255, 255, .92); color: var(--muted); font-size: .75rem; pointer-events: none;
+    }
+    @media (max-width: 700px) {
+      .top { padding: 14px 18px; }
+      .panel { left: 12px; top: 12px; }
+      .tools { right: 12px; }
+      .count { right: 12px; }
+      .hint { font-size: .7rem; }
+      .top span { display: none; }
+      .crumbs a:first-child, .crumbs .slash { display: none; }
+      .crumbs .up::before { content: "\2190\00a0"; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top">
+    <div class="crumbs" aria-label="Breadcrumb"><a href="/">aswartzell.net</a><span class="slash" aria-hidden="true">/</span><a class="up" href="../">Generating the Image of the City</a></div>
+    <span>Processing sketches &middot; 2009</span>
+  </nav>
+  <div class="viewer">
+    <canvas id="stage" aria-label="Agent-based city simulation. Click or tap to seed growth."></canvas>
+    <details class="panel" id="panel" open>
+      <summary>Simulations</summary>
+      <form id="variants">
+        <p class="group">Elements of the image</p>
+        <label><input type="radio" name="v" value="districts"> Districts + Edges</label>
+        <label><input type="radio" name="v" value="nodes"> Nodes + Landmarks</label>
+        <label><input type="radio" name="v" value="paths"> Paths</label>
+        <p class="group">Cities</p>
+        <label><input type="radio" name="v" value="star"> The Star + The Satellite</label>
+        <label><input type="radio" name="v" value="linear"> The Linear City</label>
+        <label><input type="radio" name="v" value="grid"> The Grid City</label>
+        <label><input type="radio" name="v" value="baroque"> The Baroque Network</label>
+        <label><input type="radio" name="v" value="lacework"> The Lacework</label>
+        <label><input type="radio" name="v" value="utopia"> An Emergent Utopia</label>
+      </form>
+      <a class="source" href="processing-source.zip" download>Original Processing source (.zip)</a>
+    </details>
+    <div class="tools">
+      <button id="play" type="button">Pause</button>
+      <button id="more" type="button" hidden>Keep growing</button>
+      <button id="restart" type="button">Restart</button>
+    </div>
+    <p class="count" id="count" aria-live="off"></p>
+    <p class="hint" id="hint"></p>
+  </div>
+  <script src="city.js?v=31992503"></script>
+  <script>
+    (function () {
+      var LIMIT = 25000;
+      var HINTS = {
+        nodes: 'Drag to draw nodes; where they gather, landmarks form',
+        paths: 'Click to start new paths',
+        star: 'Click to found a satellite',
+        districts: 'Click to seed a new district'
+      };
+      var form = document.getElementById('variants');
+      var playBtn = document.getElementById('play'), moreBtn = document.getElementById('more');
+      var count = document.getElementById('count'), hint = document.getElementById('hint');
+      var start = location.hash.slice(1);
+      if (!CitySim.variants[start]) start = 'utopia';
+      form.v.value = start;
+      if (matchMedia('(max-width: 700px)').matches) document.getElementById('panel').open = false;
+
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var sim = CitySim.create(document.getElementById('stage'), {
+        variant: start, limit: LIMIT, autoplay: !reduce,
+        onUpdate: function (s) {
+          count.textContent = s.count.toLocaleString('en-US') + ' ' + s.unit;
+          playBtn.textContent = s.running ? 'Pause' : 'Play';
+          playBtn.hidden = s.capped;
+          moreBtn.hidden = !s.capped;
+        }
+      });
+      var touch = matchMedia('(pointer: coarse)').matches;
+      function setHint(v) {
+        var t = HINTS[v] || 'Click to seed a new city';
+        hint.textContent = touch ? t.replace(/^Click/, 'Tap') : t;
+      }
+      setHint(start);
+
+      form.addEventListener('change', function () {
+        var v = form.v.value;
+        history.replaceState(null, '', '#' + v);
+        sim.setLimit(LIMIT);
+        sim.setVariant(v);
+        setHint(v);
+      });
+      window.addEventListener('hashchange', function () {
+        var v = location.hash.slice(1);
+        if (CitySim.variants[v] && v !== sim.variant) { form.v.value = v; sim.setVariant(v); setHint(v); }
+      });
+      playBtn.addEventListener('click', function () { if (sim.state.running) sim.pause(); else sim.play(); });
+      moreBtn.addEventListener('click', function () { sim.setLimit(0); sim.play(); });
+      document.getElementById('restart').addEventListener('click', function () { sim.setLimit(LIMIT); sim.reset(); });
+    })();
+  </script>
+</body>
+</html>

@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://aswartzell.net/2009/generating-the-image-of-the-city/">
   <meta property="og:title" content="Generating the Image of the City &middot; 2009">
   <meta property="og:description" content="A post-professional studio project at the University of Pennsylvania proposing algorithmic, growth-based models to inform the planning of future cities.">
-  <meta property="og:image" content="https://aswartzell.net/2009/generating-the-image-of-the-city/img/p21_5.webp">
+  <meta property="og:image" content="https://aswartzell.net/2009/generating-the-image-of-the-city/img/emergent.webp">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -16,6 +16,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/project.css?v=002d0dcd">
+  <style>
+    .lead.live .stage {
+      position: relative;
+      width: min(100%, calc(78vh * 4 / 3));
+      aspect-ratio: 4 / 3;
+      margin: 0 auto;
+    }
+    .lead.live canvas { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: manipulation; }
+    .lead.live #count { font-variant-numeric: tabular-nums; }
+    .lead.live figcaption button {
+      font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
+    }
+    .lead.live figcaption a, .lead.live figcaption button, .gallery figcaption a, .facts a {
+      color: var(--fg); border-bottom: 1px solid var(--red);
+    }
+  </style>
 </head>
 <body>
   <div class="wrap">
@@ -29,43 +45,76 @@
       <h1>Generating the Image of the City<span>.</span></h1>
     </header>
 
-    <figure class="lead">
-      <img src="img/p21_5.webp" width="1951" height="2000" alt="Generative city image">
-      <figcaption>Generative city image</figcaption>
+    <figure class="lead live">
+      <div class="stage">
+        <canvas id="city" aria-label="An Emergent Utopia: the original agent-based simulation, running live. Click or tap to seed another city."></canvas>
+      </div>
+      <noscript><img src="img/utopia.webp" width="1600" height="1600" alt="An Emergent Utopia"></noscript>
+      <figcaption>An Emergent Utopia, the original 2009 simulation running live<span id="count"></span>. <span id="verb">Click</span> to seed another city.
+        <button id="toggle" type="button">Pause</button> &middot; <a href="simulation/">All nine simulations</a></figcaption>
     </figure>
 
     <section class="text">
-      <p>The contemporary city is in constant change, and cities, like complex organisms, have evolved to meet the needs of changing conditions. Traditional planning tries to predict, control or subvert those changes, with mixed results. Drawing on the natural processes of growth and evolution, this project proposes algorithmic design as a way to inform the planning and growth of future cities.</p>
+      <p>The contemporary city is in constant change, and cities, like complex organisms, have evolved to meet the needs of changing conditions. Traditional planning tries to predict, control or subvert those changes, with mixed results. Drawing on the natural processes of growth and evolution, this project proposed algorithmic design as a way to inform the planning and growth of future cities.</p>
       <p>If, in Deleuzian terms, the process of growth actualizes the virtual contained in a strand of DNA, then evolution actualizes the virtual in life itself. Traditional planning prescribes possibilities rather than virtualities. A form of planning born of a model of natural growth would accommodate change in the way embryogenesis does in organisms, and could help the city actualize its best form.</p>
+      <p>The project took its elements from Kevin Lynch&rsquo;s <i>The Image of the City</i>: paths, edges, districts, nodes and landmarks. These were modelled with populations of simple agents, written in Processing. Cells divided while they had room and stopped where the city grew too dense. Scouts travelled outward, laying paths and nodes as they went and branching when they found themselves alone, and dense clusters of nodes became landmarks. Changing which populations responded to one another, and how the scouts moved, produced a family of city forms that echo historical types: the star and satellite, the linear city, the grid, the baroque network and the lacework. In a sixth, an emergent utopia, every population acted on every other.</p>
+      <p>The simulations were presented as Java applets, which browsers no longer run. They have been ported to JavaScript from the original source, so they run here again.</p>
     </section>
 
     <dl class="facts">
       <dt>Program</dt><dd>Post-professional design studio, University of Pennsylvania</dd>
       <dt>Critic</dt><dd>Roland Snooks</dd>
       <dt>Duration</dt><dd>November &ndash; December 2009</dd>
+      <dt>Software</dt><dd>Processing</dd>
+      <dt>Simulation</dt><dd><a href="simulation/">Nine sketches, running in the browser</a> &middot; <a href="simulation/processing-source.zip" download>original source (.zip)</a></dd>
     </dl>
 
-    <h2 style="margin-top:0">Drawings and images</h2>
     <section class="gallery">
-      <figure>
-        <img src="img/p20_1.webp" width="1280" height="2000" loading="lazy" alt="Detail">
-        <figcaption>Detail</figcaption>
+      <h2>Six cities</h2>
+      <figure class="wide">
+        <img src="img/linear.webp" width="1600" height="720" loading="lazy" alt="The Linear City">
+        <figcaption>The Linear City (AJS) &middot; <a href="simulation/#linear">Run it</a></figcaption>
       </figure>
       <figure>
-        <img src="img/p21_1.webp" width="764" height="759" loading="lazy" alt="Agent-based growth diagram">
-        <figcaption>Agent-based growth diagram</figcaption>
+        <img src="img/star.webp" width="1600" height="1600" loading="lazy" alt="The Star + The Satellite">
+        <figcaption>The Star + The Satellite (AJS) &middot; <a href="simulation/#star">Run it</a></figcaption>
       </figure>
       <figure>
-        <img src="img/p21_2.webp" width="777" height="803" loading="lazy" alt="Agent-based growth diagram">
-        <figcaption>Agent-based growth diagram</figcaption>
+        <img src="img/grid.webp" width="1600" height="1600" loading="lazy" alt="The Grid City">
+        <figcaption>The Grid City (AJS) &middot; <a href="simulation/#grid">Run it</a></figcaption>
       </figure>
       <figure>
-        <img src="img/p21_3.webp" width="707" height="751" loading="lazy" alt="Agent-based growth diagram">
-        <figcaption>Agent-based growth diagram</figcaption>
+        <img src="img/baroque.webp" width="1600" height="1600" loading="lazy" alt="The Baroque Network">
+        <figcaption>The Baroque Network (AJS) &middot; <a href="simulation/#baroque">Run it</a></figcaption>
+      </figure>
+      <figure>
+        <img src="img/lacework.webp" width="1600" height="1600" loading="lazy" alt="The Lacework">
+        <figcaption>The Lacework (AJS) &middot; <a href="simulation/#lacework">Run it</a></figcaption>
+      </figure>
+      <figure>
+        <img src="img/utopia.webp" width="1600" height="1600" loading="lazy" alt="An Emergent Utopia">
+        <figcaption>An Emergent Utopia (AJS) &middot; <a href="simulation/#utopia">Run it</a></figcaption>
+      </figure>
+      <figure>
+        <img src="img/utopia-trace.webp" width="1164" height="1172" loading="lazy" alt="An Emergent Utopia, traced">
+        <figcaption>An Emergent Utopia, traced (AJS)</figcaption>
+      </figure>
+      <h2>The emergent city</h2>
+      <figure>
+        <img src="img/emergent.webp" width="1600" height="1600" loading="lazy" alt="The emergent city">
+        <figcaption>The emergent city (AJS)</figcaption>
+      </figure>
+      <figure>
+        <img src="img/emergent-white.webp" width="1600" height="1600" loading="lazy" alt="The emergent city in white">
+        <figcaption>The emergent city in white (AJS)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/perspective.webp" width="1024" height="768" loading="lazy" alt="Perspective">
+        <figcaption>Perspective (AJS)</figcaption>
       </figure>
       <figure class="solo">
-        <img src="img/p21_4.webp" width="582" height="582" loading="lazy" alt="Agent-based growth diagram">
-        <figcaption>Agent-based growth diagram</figcaption>
+        <img src="img/p20_1.webp" width="1280" height="2000" loading="lazy" alt="Detail">
+        <figcaption>Detail (AJS)</figcaption>
       </figure>
     </section>
 
@@ -77,5 +126,25 @@
     <footer>&copy; 2009 Andrew J. Swartzell</footer>
   </div>
   <script src="/assets/project.js?v=ec206888"></script>
+  <script src="simulation/city.js?v=31992503"></script>
+  <script>
+    (function () {
+      var count = document.getElementById('count'), toggle = document.getElementById('toggle');
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (matchMedia('(pointer: coarse)').matches) document.getElementById('verb').textContent = 'Tap';
+      var sim = CitySim.create(document.getElementById('city'), {
+        variant: 'utopia', limit: 20000, autoplay: !reduce,
+        onUpdate: function (s) {
+          count.textContent = ' (' + s.count.toLocaleString('en-US') + ' cells)';
+          toggle.textContent = s.capped ? 'Start again' : s.running ? 'Pause' : 'Play';
+        }
+      });
+      toggle.addEventListener('click', function () {
+        if (sim.state.capped) sim.reset();
+        else if (sim.state.running) sim.pause();
+        else sim.play();
+      });
+    })();
+  </script>
 </body>
 </html>
