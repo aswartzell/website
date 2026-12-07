@@ -8,10 +8,22 @@ RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php|wp-json)(/.*)?$ - [R=410,L]
 
 # Don't serve repo metadata
 RedirectMatch 404 /\.git
+RedirectMatch 404 ^/(tools|README\.md)
 
+# Caching: pages are always re-checked, so edits show up on the next visit.
+# CSS and JS links carry ?v=<hash> (see tools/cachebust.py), so they can be cached for a long time.
 <IfModule mod_expires.c>
   ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
   ExpiresByType image/webp "access plus 1 month"
-  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 </IfModule>

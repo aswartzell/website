@@ -10,3 +10,10 @@ hPanel → Websites → aswartzell.net → Advanced → **Git**:
 - Turn on **Auto Deployment** and add its webhook URL to GitHub (Settings → Webhooks) so each push to `main` goes live.
 
 Hostinger's Git deploy needs `public_html` to be empty. Back up the old WordPress install before you clear it.
+
+## Cache busting
+
+After editing any `.css` or `.js` file, run `python3 tools/cachebust.py` from the repo root and
+commit the result. It adds `?v=<hash>` to each stylesheet and script link, so browsers fetch the new
+file. HTML is served with `Cache-Control: no-cache` (see `.htaccess`), so pages are re-checked on
+every visit.
