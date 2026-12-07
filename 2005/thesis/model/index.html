@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D model · Sound Space · Undergraduate Thesis, 2005</title>
+  <meta name="description" content="The formZ model of Sound Space, a Dominican convent in lower Manhattan, in an interactive 3D viewer.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="modulepreload" href="viewer.js">
+  <style>
+    :root { --fg: #1d1d1d; --muted: #7a766f; --line: #e4e2dd; --red: #b0242e; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--fg);
+      font: 300 .9rem/1.6 "Poppins", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; text-decoration: none; }
+    .top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 28px; gap: 20px;
+    }
+    .top a, .top span {
+      font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    }
+    .top a:hover { color: var(--fg); }
+    .viewer { position: relative; flex: 1; min-height: 0; }
+    #stage { position: absolute; inset: 0; }
+    #stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    #status[hidden] { display: none; }
+    #status {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      color: var(--muted); font-size: .85rem; pointer-events: none;
+    }
+    .panel {
+      position: absolute; top: 12px; left: 28px;
+      background: rgba(255, 255, 255, .92);
+      border: 1px solid var(--line);
+      padding: 14px 18px 12px;
+      max-height: calc(100% - 24px);
+      overflow: auto;
+      font-size: .82rem;
+    }
+    .panel summary {
+      cursor: pointer; list-style: none;
+      font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+    }
+    .panel summary::-webkit-details-marker { display: none; }
+    .panel summary::after { content: " +"; }
+    .panel[open] summary::after { content: " –"; }
+    .group {
+      margin: 12px 0 4px; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+    }
+    .panel label { display: flex; align-items: center; gap: 8px; cursor: pointer; line-height: 1.9; white-space: nowrap; }
+    .panel input { accent-color: var(--red); margin: 0; }
+    .swatch { width: 10px; height: 10px; border: 1px solid rgba(0, 0, 0, .25); }
+    .swatch.white { background: #f4f2ee; }
+    .swatch.red { background: var(--red); }
+    .swatch.dark { background: #4a4844; }
+    .swatch.glass { background: #dbe7eb; }
+    .swatch.context { background: #e9e7e2; }
+    .swatch.ground { background: #dedbd5; }
+    .tools { position: absolute; right: 28px; top: 12px; display: flex; gap: 8px; }
+    .tools button {
+      font: inherit; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+      background: rgba(255, 255, 255, .92); color: var(--fg);
+      border: 1px solid var(--fg); border-radius: 3px; padding: 5px 12px; cursor: pointer;
+    }
+    .tools button:hover { background: var(--fg); color: #fff; }
+    .hint {
+      position: absolute; left: 0; right: 0; bottom: 14px; margin: 0; text-align: center;
+      color: var(--muted); font-size: .75rem; pointer-events: none;
+    }
+    @media (max-width: 700px) {
+      .top { padding: 14px 18px; }
+      .panel { left: 12px; top: 12px; }
+      .tools { right: 12px; }
+      .hint { font-size: .7rem; padding: 0 12px; }
+      .top span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top">
+    <a href="../">&larr; Sound Space</a>
+    <span>formZ model &middot; 2005</span>
+  </nav>
+  <div class="viewer">
+    <div id="stage"></div>
+    <p id="status">Loading model…</p>
+    <details class="panel" id="panel" open>
+      <summary>Layers</summary>
+      <div id="layers"></div>
+    </details>
+    <div class="tools">
+      <button id="home" type="button">Reset view</button>
+      <button id="top" type="button">Plan</button>
+    </div>
+    <p class="hint">Drag to orbit &middot; right-drag or two fingers to pan &middot; scroll or pinch to zoom</p>
+  </div>
+  <script>
+    if (matchMedia('(max-width: 700px)').matches) document.getElementById('panel').open = false;
+  </script>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
