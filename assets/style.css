@@ -39,8 +39,8 @@ h1 {
   letter-spacing: .01em;
 }
 .role { margin: 4px 0 1.6em; color: var(--muted); font-size: .92rem; line-height: 1.6; }
-.role a { color: var(--fg); border-bottom: 1px solid var(--red); transition: color .15s; }
-.role a:hover { color: var(--red); }
+.bio a { color: var(--fg); border-bottom: 1px solid var(--red); transition: color .15s; }
+.bio a:hover { color: var(--red); }
 
 /* about */
 .about {
