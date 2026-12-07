@@ -59,6 +59,20 @@
     }
     .abstract p { margin: 0 0 1.1em; }
 
+    .facts {
+      max-width: 680px;
+      margin: -24px auto 64px;
+      display: grid;
+      grid-template-columns: 11em 1fr;
+      gap: 8px 24px;
+      font-size: .9rem;
+      line-height: 1.6;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+    }
+    .facts dt { color: var(--muted); font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; padding-top: .15em; }
+    .facts dd { margin: 0; }
+
     h2 {
       margin: 0 0 22px;
       font-weight: 400;
@@ -145,6 +159,8 @@
     }
     @media (max-width: 800px) {
       .cards { grid-template-columns: 1fr; gap: 40px; }
+      .facts { grid-template-columns: 1fr; gap: 2px; }
+      .facts dd { margin-bottom: 10px; }
       header.intro { padding-top: 28px; }
     }
   </style>
@@ -180,6 +196,13 @@
       <p>For the final review, the project was presented digitally in sight and sound, choreographed to a
         choral performance rather than literal recordings of each room.</p>
     </section>
+
+    <dl class="facts">
+      <dt>Program</dt><dd>Bachelor of Architecture thesis, Pennsylvania State University</dd>
+      <dt>Advisor</dt><dd>Katsu Muramoto</dd>
+      <dt>Recognition</dt><dd>Honorable Mention, Kossman Prize (fifth-year thesis)</dd>
+      <dt>Duration</dt><dd>September 2004 &ndash; April 2005</dd>
+    </dl>
 
     <section class="film">
       <h2>Final review presentation</h2>
