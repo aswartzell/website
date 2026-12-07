@@ -1,3 +1,6 @@
+# Custom error page
+ErrorDocument 404 /404.html
+
 # Old WordPress URLs -> new single page
 RewriteEngine On
 RewriteRule ^(about|photography|instagram|twitter-timeline)/?$ / [R=301,L]
