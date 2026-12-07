@@ -81,8 +81,8 @@
 
     .cards {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 34px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
       margin-bottom: 40px;
     }
     .card { display: block; }
@@ -140,6 +140,9 @@
 
     footer { padding: 0 0 40px; color: var(--muted); font-size: .8rem; text-align: center; }
 
+    @media (max-width: 1000px) {
+      .cards { grid-template-columns: repeat(2, 1fr); gap: 40px 30px; }
+    }
     @media (max-width: 800px) {
       .cards { grid-template-columns: 1fr; gap: 40px; }
       header.intro { padding-top: 28px; }
@@ -205,6 +208,11 @@
         <h3>Immersive presentation</h3>
         <p>The same presentation at full scale, on black, with full-resolution drawings and renderings.</p>
         <p class="note">Built for a large desktop screen and mouse.</p>
+      </a>
+      <a class="card" href="model/">
+        <div class="img"><img src="assets/model.webp" loading="lazy" alt="3D view of the convent model with the sanctuary in red"></div>
+        <h3>3D model</h3>
+        <p>The original formZ model in an interactive viewer. Orbit around the convent and turn its layers on and off.</p>
       </a>
     </div>
 
