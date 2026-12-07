@@ -1,0 +1,154 @@
+i{content:"\"/*"} /*highpass filter*/
+body {
+	padding: 0;	font-family: helvetica, arial, sans-serif;
+
+	color: white;
+	display: block;
+	margin: 0;
+
+	padding: 0;
+}
+
+
+div#contain {
+
+	position: absolute;
+	top: 200px;
+
+	background: url(img/background.png) top left no-repeat;
+
+	height: 338px;
+	width: 1280px;
+
+}
+
+
+
+div#arrows a {
+
+	font-size: 16px;
+
+	position: absolute;
+
+}
+
+a {
+
+	color: red;
+
+	font-weight: bold;
+
+}
+
+
+
+a:visited {
+
+	color: red;
+
+}
+
+
+
+a span {
+
+	display: none;
+
+}
+
+
+
+a:hover span {
+
+	display: block;
+
+	position: fixed;
+
+	top: 200px;
+
+	right: 0px;
+
+}
+
+
+
+img {
+
+	border: none;
+
+}
+
+
+
+a {
+
+	text-decoration: none;
+
+}
+
+#enter {
+	left: 193px;
+	top: 239px;
+}
+
+#sanctuary {
+	left: 218px;
+	top: 230px;
+}
+
+#chant {
+	left: 195px;
+	top: 189px;
+}
+
+#cells {
+	left: 176px;
+	top: 227px;
+}
+
+#a {
+	left: 255px;
+	top: 128px;
+}
+
+#b {
+	left: 202px;
+	top: 130px;
+}
+
+#c {
+	left: 132px;
+	top: 130px;
+}
+
+#d {
+	left: 3px;
+	top: 218px;
+}
+
+#north {
+	left: 217px;
+	top: 147px;
+}
+
+#south {
+	left: 217px;
+	top: 310px;
+}
+
+#east {
+	left: 339px;
+	top: 266px;
+}
+
+#west {
+	left: 53px;
+	top: 231px;
+}
+
+#text {
+	position: absolute;
+	bottom: 0px;
+	left: 10px;
+	font-size: 12px;
+}
