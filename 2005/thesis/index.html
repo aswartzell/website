@@ -68,6 +68,16 @@
       border-top: 1px solid var(--line);
       padding-top: 22px;
     }
+    .film { margin-bottom: 64px; }
+    .film video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 15 / 4;
+      background: #000;
+    }
+    .film .caption { margin: 12px 0 0; font-size: .85rem; color: var(--muted); }
+
     .cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -165,6 +175,15 @@
         between the street and the spaces reserved for worship.</p>
       <p>For the final review, the project was presented digitally in sight and sound, choreographed to a
         choral performance rather than literal recordings of each room.</p>
+    </section>
+
+    <section class="film">
+      <h2>Final review presentation</h2>
+      <video controls playsinline preload="metadata" poster="video/poster.webp" width="1920" height="512">
+        <source src="video/soundspace.mp4" type="video/mp4">
+        Your browser can’t play this video. <a href="video/soundspace.mp4">Download it</a> instead.
+      </video>
+      <p class="caption">The presentation shown at the final review, choreographed to its choral soundtrack. 6:34, with sound.</p>
     </section>
 
     <h2>Explore the project</h2>
