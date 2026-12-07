@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sound Space · Undergraduate Thesis, 2005 · Andrew J. Swartzell</title>
+  <meta name="description" content="Sound Space: an undergraduate architecture thesis on sound, silence and noise, designed around a Dominican convent in lower Manhattan. Andrew J. Swartzell, Spring 2005.">
+  <meta property="og:title" content="Sound Space · Undergraduate Thesis, 2005">
+  <meta property="og:image" content="https://aswartzell.net/thesis/2005/paper/pages/03.webp">
+  <meta name="theme-color" content="#151515">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <header class="top">
+    <a class="home" href="/" aria-label="aswartzell.net home">aswartzell.net</a>
+    <div class="title">
+      <h1>Sound Space<span>.</span></h1>
+      <p>Undergraduate Thesis &middot; Spring 2005 &middot; Andrew J. Swartzell</p>
+    </div>
+    <a class="dl" href="../thesis_book.pdf" download>PDF</a>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="clip" id="clip">
+      <div class="book" id="book" role="region" aria-label="Thesis book. Use the arrow keys to turn pages." tabindex="0"></div>
+    </div>
+  </main>
+
+  <nav class="controls" aria-label="Page controls">
+    <button id="prev" aria-label="Previous page">&#8592;</button>
+    <input id="scrub" type="range" min="1" max="19" value="1" aria-label="Go to page">
+    <span id="label" aria-live="polite">1 / 19</span>
+    <button id="next" aria-label="Next page">&#8594;</button>
+    <span class="sep"></span>
+    <button id="grid" aria-label="Show all pages" title="All pages">&#9638;</button>
+    <button id="fs" aria-label="Full screen" title="Full screen">&#x26F6;</button>
+  </nav>
+
+  <div class="thumbs" id="thumbs" hidden role="dialog" aria-label="All pages">
+    <button class="close" id="thumbs-close" aria-label="Close">&#x2715;</button>
+    <div class="thumbs-inner" id="thumbs-inner"></div>
+  </div>
+
+  <noscript><p class="nojs">This viewer needs JavaScript. <a href="../thesis_book.pdf">Open the PDF</a> instead.</p></noscript>
+  <script src="viewer.js" data-pages="19" data-ratio="0.7727"></script>
+</body>
+</html>
