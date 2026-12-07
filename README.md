@@ -1,6 +1,7 @@
 # aswartzell.net
 
-A static one-page personal site. No build step: `index.html`, `assets/` and `.htaccess` are served as they are.
+A static personal site and portfolio. No build step: every file is served as it is.
+See `CLAUDE.md` for the site structure, design decisions and how to add work.
 
 ## Deploy (Hostinger)
 

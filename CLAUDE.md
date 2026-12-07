@@ -1,0 +1,114 @@
+# aswartzell.net
+
+Personal site and portfolio of Andrew J. Swartzell. Plain static HTML/CSS/JS with no build step and no framework.
+Every file in the repo is served as it is.
+
+## Deploying
+
+- Hostinger auto-deploys the `main` branch into `public_html` within about 30 seconds of a push.
+  Pushing to `main` publishes the site, so only merge when the owner says to.
+- Do the work on a feature branch, show it (screenshots), then merge to `main` when asked.
+- Check the live site with `curl "https://aswartzell.net/<path>?t=$RANDOM"` after deploying.
+  A check made in the first few seconds may still see the old version.
+- `.htaccess` holds the redirects for old WordPress URLs, a 410 for `wp-admin` and friends, the custom 404,
+  caching headers, and 404s for `/.git`, `/tools`, `README.md` and `CLAUDE.md`.
+
+## Cache busting
+
+Run `python3 tools/cachebust.py` after changing any `.css` or `.js` file, and commit the result.
+It stamps `?v=<hash>` on every local stylesheet and script link (it skips `webview/` and `immersive/`).
+HTML is served `no-cache`, while CSS and JS are cached for a year, so a link without a fresh stamp shows
+stale styles.
+
+## Site structure
+
+```
+index.html             Home: portrait, bio and résumé (links to every project page)
+assets/style.css       Home page and 404 styles
+assets/project.css     Shared styles for project pages
+assets/project.js      Lightbox for project-page images (click, arrows, Esc)
+assets/favicon.svg     "AJS" with a red bar; also apple-touch-icon.png and /favicon.ico
+404.html               Custom not-found page
+YEAR/PROJECT/          One folder per project, e.g. 2008/iconic-project/
+  index.html           The project page
+  img/*.webp           Gallery images
+2005/thesis/           Sound Space (undergraduate thesis). Its own inline styles, plus:
+  paper/               Flipbook of thesis_book.pdf
+  webview/, immersive/ The original 2005 web presentations. Keep as they are (historical).
+  model/               3D viewer of the formZ model (model.glb, three.js bundle in viewer.js)
+  video/               Final review film (H.264/AAC MP4, +faststart) and poster
+2010/telepresence/     Seminar essay: landing page, paper/ flipbook and the PDF
+tools/                 Helper scripts (not served)
+```
+
+## URLs
+
+Every piece of work lives at `/YEAR/PROJECT/`, with a lowercase, hyphenated slug.
+YEAR is the year the work was done, or the year it started for multi-year work.
+
+## Design decisions
+
+- **Look:** white background; Poppins 300/400/600 from Google Fonts. Colors are `--fg #1d1d1d`, `--muted #7a766f`,
+  `--line #e4e2dd` and the accent `--red #b0242e`. Section labels are small uppercase, letter-spaced and muted,
+  above a hairline rule. Content is 1080px wide and text columns are 680px.
+- **Project page layout:**
+  - a top bar with `aswartzell.net` on the left
+  - an eyebrow line (`Firm or Program · Place · Year`)
+  - an uppercase title ending in a red period: `<h1>Title<span>.</span></h1>`
+  - a lead image and a few paragraphs of text
+  - a facts list (`<dl class="facts">`: Program, Team, Architect of record, Duration, Status…)
+  - a captioned gallery, newest-first previous/next links, and the footer
+- **Homepage:**
+  - **Header:** the name heading is small and has no period. LinkedIn is in the top bar; no GitHub link.
+  - **Bio:** third person, "more than two decades" of experience. Pickard Chilton is linked in the body text
+    with a red underline.
+  - **Résumé:** below the bio. Sections are Experience, Education, Honors, and Publications and writing.
+- **Résumé content:** no personal address, phone or email anywhere on the site. Project names in the résumé link to their pages.
+  Academic projects are listed under their school. The Telepresence essay is under "Publications and writing",
+  described as an essay, because it was not published.
+- **Copyright:** the footer on work done at Pickard Chilton reads `© YEAR Pickard Chilton`.
+  Everything else reads `© YEAR Andrew J. Swartzell`. The homepage footer shows the current year via script.
+- **Image credits:** gallery captions credit their source in parentheses: (AJS) for Andrew's own work,
+  (Pickard Chilton), (Payne/Rowlett), (ImageFiction) and so on. Leave out other people's precedent images.
+- **Text:** third person and past tense. Describe status as of today, not as of the original portfolio.
+  Check uncertain facts (dates, build status, names) with the owner rather than guessing.
+- **Breadcrumbs:** full-screen sub-pages (flipbooks, 3D model) show `aswartzell.net / Project` at top left,
+  which becomes `← Project` on phones.
+- **Images:** WebP, at most 2000px on the long edge, quality around 82, `width`/`height` attributes set, and
+  `loading="lazy"` below the fold.
+
+## How to add things
+
+### A new project page
+1. Make `YEAR/slug/` and copy the `index.html` of the existing project page closest to it.
+   For example, `2007/eighth-avenue-place/` is a professional project and `2010/complex-phenomena/` is academic.
+2. Update `<title>`, the meta description, canonical and og tags, the eyebrow, the title, the text, the facts and the footer.
+3. Put images in `img/` as WebP (see Images above). Gallery figures:
+   - Landscape images (wider than 1.3:1) get `class="wide"`.
+   - Portrait and square images pair up two per row.
+   - A leftover single portrait or square image gets `class="solo"`.
+   - Use `<h2>` inside the gallery to divide it into sections (see `2009/algorithmic-design-research/`).
+4. Update the previous/next pager links on this page and its neighbours. The order is newest first.
+5. Link the new page from the résumé in `index.html`.
+6. Run `python3 tools/cachebust.py`, screenshot desktop (1280px) and phone (390px) widths, and check for console errors.
+
+### A paper or book as a flipbook
+1. Copy `2010/telepresence/` as a template: a landing page, a `paper/` folder and the PDF.
+2. Run `python3 tools/pdf_to_flipbook.py file.pdf YEAR/slug/paper`, then put the printed
+   `data-pages`/`data-ratio` on the `<script src="viewer.js">` tag. Update the page count in `max=` and the label.
+3. Set the breadcrumb's parent name and the PDF links in `paper/index.html`.
+
+### Files for an existing project
+Add images to the project's `img/` folder and a `<figure>` to its gallery. Put downloads (PDF, video) in the
+project folder and link them from the page. Encode videos as H.264/AAC MP4 with `-movflags +faststart` and a WebP poster.
+
+## Testing
+
+No local web server is used. Load pages in Playwright by routing a fake origin to the files on disk
+(e.g. `context.route('http://site.test/**', …)`), so that root-relative paths like `/assets/…` work.
+
+## Sources not in the repo
+
+The 2004–2010 project pages came from the PDFs Portfolio_10, Swartzell_Portfolio_08_Print and PDF Portfolio2 in the owner's
+Google Drive. They also list about a dozen other Pickard Chilton projects by name only, with no images
+(Kingdom Tower, CMA Tower, 801 Marquette, ConocoPhillips…). Those can become pages if the owner supplies material.

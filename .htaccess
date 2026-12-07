@@ -8,7 +8,7 @@ RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php|wp-json)(/.*)?$ - [R=410,L]
 
 # Don't serve repo metadata
 RedirectMatch 404 /\.git
-RedirectMatch 404 ^/(tools|README\.md)
+RedirectMatch 404 ^/(tools|README\.md|CLAUDE\.md)
 
 # Caching: pages are always re-checked, so edits show up on the next visit.
 # CSS and JS links carry ?v=<hash> (see tools/cachebust.py), so they can be cached for a long time.
