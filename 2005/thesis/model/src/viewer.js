@@ -18,7 +18,8 @@ const LAYERS = [
     ['GROUND', 'Ground'], ['UNDERGROUND', 'Underground'],
   ]},
 ];
-const HIDDEN = new Set(['sanborn', 'site_bounds', 'ground', 'UNDERGROUND', 'detailed_context', 'Layer 1']);
+const HIDDEN = new Set(['sanborn', 'site_bounds', 'ground', 'Layer 1',
+  'TUBE', 'railings', 'BUILDINGS', 'MASSES', 'GROUND', 'UNDERGROUND']);
 const LAYER_NAMES = new Set([...LAYERS.flatMap((g) => g.items.map((i) => i[0])), ...HIDDEN]);
 
 const mat = {
@@ -35,7 +36,7 @@ const mat = {
     polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 }),
 };
 const MATERIAL_FOR = {
-  sanctuary: 'red', glass: 'glass', mullions: 'dark', railings: 'dark', vent: 'dark',
+  shell: 'red', sanctuary: 'red', glass: 'glass', mullions: 'dark', railings: 'dark', vent: 'dark',
   BUILDINGS: 'context', MASSES: 'context', 'detailed_context': 'context',
   GROUND: 'ground', UNDERGROUND: 'ground',
 };
@@ -64,7 +65,7 @@ controls.maxPolarAngle = Math.PI * 0.495;
 controls.minDistance = 5;
 controls.maxDistance = 1500;
 
-const HOME = { pos: new THREE.Vector3(-48, 32, 58), target: new THREE.Vector3(2, 8, 0) };
+const HOME = { pos: new THREE.Vector3(-70, 75, -45), target: new THREE.Vector3(4, 8, 4) };
 function home() {
   // Pull back on narrow (portrait) screens so the whole convent fits.
   const k = Math.max(1, 1.3 / Math.max(camera.aspect, 0.4));
