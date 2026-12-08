@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Splice &middot; 2016 &middot; Andrew J. Swartzell</title>
+  <meta name="description" content="A hackathon prototype that separated building data from the model: element data exported to a searchable, editable database, linked to a walk-through model viewer built in Unity.">
+  <link rel="canonical" href="https://aswartzell.net/2016/splice/">
+  <meta property="og:title" content="Splice &middot; 2016">
+  <meta property="og:description" content="A hackathon prototype that separated building data from the model: element data exported to a searchable, editable database, linked to a walk-through model viewer built in Unity.">
+  <meta property="og:image" content="https://aswartzell.net/2016/splice/img/demo.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/project.css?v=4012ee6a">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top">
+      <a href="/">aswartzell.net</a>
+      <span></span>
+    </nav>
+
+    <header class="intro">
+      <p class="eyebrow">AEC Tech Hackathon &middot; New York &middot; 2016</p>
+      <h1>Splice<span>.</span></h1>
+    </header>
+
+    <figure class="lead">
+      <img src="img/demo.webp" width="904" height="605" alt="The Unity viewer showing a selected element and its data beside a search list">
+      <figcaption>The Unity viewer: a selected element, its data, and search results (Splice team)</figcaption>
+    </figure>
+
+    <section class="text">
+      <p>Splice was built over a weekend at the AEC Tech 2016 hackathon by Andrew Swartzell, Francis Sebastian and Pierce Reynoldson. Its premise was to &ldquo;separate the BM from the I&rdquo;: to pull the information out of building information models for the people who run buildings. As Steven Wolf of Target put it at the 2010 AGC BIMForum, &ldquo;Models are nice, but facilities just wants the data.&rdquo;</p>
+      <p>The team set out to build an open-standard platform for managing a building&rsquo;s assets. Geometry would be exported from IFC to OBJ and element data to CSV, tied together by each element&rsquo;s GUID, and loaded into a database and a viewer built in Unity. There an owner could walk or teleport through the building and search and edit its data without the original model or the software that made it.</p>
+      <p>By the end of the weekend the team had a working pipeline from Revit rather than from IFC. Using the Revit API, it exported geometry as FBX and data as CSV, and the Unity viewer let people walk and teleport through the model and search and edit its data. A web version of the viewer was left for later.</p>
+    </section>
+
+    <dl class="facts">
+      <dt>Event</dt><dd>AEC Tech 2016 Hackathon, Thornton Tomasetti CORE studio</dd>
+      <dt>Team</dt><dd>Andrew Swartzell (Pickard Chilton), Francis Sebastian (Microsol Resources) and Pierce Reynoldson (Skanska USA)</dd>
+      <dt>Tools</dt><dd>Revit API, Unity</dd>
+      <dt>Status</dt><dd>Hackathon prototype</dd>
+    </dl>
+
+    <h2 style="margin-top:0">Drawings and images</h2>
+    <section class="gallery">
+      <figure class="solo">
+        <img src="img/exporter.webp" width="1442" height="789" loading="lazy" alt="The idea: export geometry and data separately, linked by GUID">
+        <figcaption>The idea: export geometry and data separately, linked by GUID (Splice team)</figcaption>
+      </figure>
+      <figure class="solo">
+        <img src="img/database.webp" width="1646" height="1316" loading="lazy" alt="From exporter to platform: a database for documents, operations and data">
+        <figcaption>From exporter to platform: a database for documents, operations and data (Splice team)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/wanted.webp" width="1798" height="1278" loading="lazy" alt="What the team set out to build, from IFC to a Unity viewer">
+        <figcaption>What the team set out to build, from IFC to a Unity viewer (Splice team)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/wireframe.webp" width="1945" height="944" loading="lazy" alt="Interface wireframe: find, tree view, list view and viewer">
+        <figcaption>Interface wireframe: find, tree view, list view and viewer (Splice team)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/built.webp" width="1798" height="1278" loading="lazy" alt="What the team built in a weekend, from Revit to a Unity viewer">
+        <figcaption>What the team built in a weekend, from Revit to a Unity viewer (Splice team)</figcaption>
+      </figure>
+    </section>
+
+    <footer>&copy; 2016 Andrew J. Swartzell et al.</footer>
+  </div>
+  <script src="/assets/project.js?v=ec206888"></script>
+</body>
+</html>

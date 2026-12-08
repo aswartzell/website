@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoRhinoGo &middot; 2018 &middot; Andrew J. Swartzell</title>
+  <meta name="description" content="A hackathon prototype that ran Rhino inside Unity, so people in VR headsets could model together and get analysis back from Grasshopper.">
+  <link rel="canonical" href="https://aswartzell.net/2018/gorhinogo/">
+  <meta property="og:title" content="GoRhinoGo &middot; 2018">
+  <meta property="og:description" content="A hackathon prototype that ran Rhino inside Unity, so people in VR headsets could model together and get analysis back from Grasshopper.">
+  <meta property="og:image" content="https://aswartzell.net/2018/gorhinogo/img/team.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/project.css?v=4012ee6a">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top">
+      <a href="/">aswartzell.net</a>
+      <span></span>
+    </nav>
+
+    <header class="intro">
+      <p class="eyebrow">AEC Tech Hackathon &middot; New York &middot; 2018</p>
+      <h1>GoRhinoGo<span>.</span></h1>
+    </header>
+
+    <figure class="lead">
+      <video autoplay muted loop playsinline preload="auto" poster="video/poster.webp" width="976" height="480" aria-label="A box is moved among simple massing volumes while a view analysis updates on it">
+        <source src="video/analysis.mp4" type="video/mp4">
+      </video>
+      <figcaption>Analysis feedback: a horizontal radial view analysis updating as a volume moves (GoRhinoGo team)</figcaption>
+    </figure>
+
+    <section class="text">
+      <p>GoRhinoGo was a &ldquo;VR-first collaborative modelling and analysis feedback loop,&rdquo; built at the AEC Tech 2018 hackathon in New York by Byron Mardas, Andrew Swartzell, Georgios Tsakiridis and Charles Portelli. It ran Rhino inside Unity, using McNeel&rsquo;s then work-in-progress Rhino.Inside, so that geometry made in virtual reality existed in Rhino as well.</p>
+      <p>A laptop running the Unity editor launched Rhino when the scene started. People wearing Oculus Go headsets connected over the laptop&rsquo;s Wi-Fi hotspot, moved through the scene and created simple geometry, all of which was also created in Rhino. From there Grasshopper could analyze the model and show the result, closing the loop between modelling and feedback.</p>
+      <p>The team saw uses in collaborative modelling, analytical feedback and advanced geometry manipulation. The limits it ran into in a weekend were DLL references, updating geometry in place, and loading Grasshopper definitions.</p>
+    </section>
+
+    <dl class="facts">
+      <dt>Event</dt><dd>AEC Tech 2018 Hackathon, Thornton Tomasetti CORE studio, New York</dd>
+      <dt>Team</dt><dd>Byron Mardas (Foster + Partners), Andrew Swartzell (Pickard Chilton), Georgios Tsakiridis (Grimshaw) and Charles Portelli (Thornton Tomasetti CORE studio)</dd>
+      <dt>Tools</dt><dd>Rhino.Inside, Grasshopper, Unity, Oculus Go</dd>
+      <dt>Duration</dt><dd>27&ndash;28 October 2018</dd>
+      <dt>Status</dt><dd>Hackathon prototype</dd>
+    </dl>
+
+    <h2 style="margin-top:0">Drawings and images</h2>
+    <section class="gallery">
+      <figure class="wide">
+        <img src="img/team.webp" width="2000" height="1333" loading="lazy" alt="The team at work">
+        <figcaption>The team at work (GoRhinoGo team)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/rhino-inside-unity.webp" width="2000" height="1500" loading="lazy" alt="Rhino running inside the Unity editor">
+        <figcaption>Rhino running inside the Unity editor (GoRhinoGo team)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/unity-scene.webp" width="791" height="533" loading="lazy" alt="The Unity scene loading Rhino as a headset connects">
+        <figcaption>The Unity scene loading Rhino as a headset connects (GoRhinoGo team)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/vr-test.webp" width="480" height="270" loading="lazy" alt="Testing in VR">
+        <figcaption>Testing in VR (GoRhinoGo team)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/controller.webp" width="858" height="393" loading="lazy" alt="Headset and controller instructions">
+        <figcaption>Headset and controller instructions (GoRhinoGo team)</figcaption>
+      </figure>
+    </section>
+
+    <footer>&copy; 2018 Andrew J. Swartzell et al.</footer>
+  </div>
+  <script src="/assets/project.js?v=ec206888"></script>
+</body>
+</html>

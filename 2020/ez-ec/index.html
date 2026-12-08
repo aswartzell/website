@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EZ-EC &middot; 2020 &middot; Andrew J. Swartzell</title>
+  <meta name="description" content="Easy Embodied Carbon: a web app for quick estimates of a building&rsquo;s embodied carbon early in design. Best Overall Hack at AEC Tech 2020.">
+  <link rel="canonical" href="https://aswartzell.net/2020/ez-ec/">
+  <meta property="og:title" content="EZ-EC &middot; 2020">
+  <meta property="og:description" content="Easy Embodied Carbon: a web app for quick estimates of a building&rsquo;s embodied carbon early in design. Best Overall Hack at AEC Tech 2020.">
+  <meta property="og:image" content="https://aswartzell.net/2020/ez-ec/img/model-viewer.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/project.css?v=4012ee6a">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top">
+      <a href="/">aswartzell.net</a>
+      <span></span>
+    </nav>
+
+    <header class="intro">
+      <p class="eyebrow">AEC Tech Hackathon &middot; Virtual &middot; 2020</p>
+      <h1>EZ-EC<span>.</span></h1>
+    </header>
+
+    <figure class="lead">
+      <video autoplay muted loop playsinline preload="auto" poster="video/poster.webp" width="1600" height="804" aria-label="The EZ-EC app on Swarm: sliders change the massing and the embodied carbon results update">
+        <source src="video/swarm.mp4" type="video/mp4">
+      </video>
+      <figcaption>EZ-EC on Swarm: changing the lot, massing, structure and fa&ccedil;ade updates the estimate (EZ-EC team)</figcaption>
+    </figure>
+
+    <section class="text">
+      <p>EZ-EC (Easy Embodied Carbon) was a web app for quick estimates of a building&rsquo;s embodied carbon in the earliest stages of design. A team of seven built it at the virtual AEC Tech 2020 hackathon, where it won Best Overall Hack.</p>
+      <p>Embodied carbon is usually calculated late, when a design can no longer change much. Because a building&rsquo;s structure and fa&ccedil;ade make up roughly 70% of its embodied carbon, EZ-EC asked only for the essentials: the lot, the massing, the structural system and the fa&ccedil;ade. It returned the global warming potential of each component, such as the fa&ccedil;ade, floors and columns, alongside a 3D view of the building.</p>
+      <p>Behind it was a Grasshopper script hosted on Swarm, Thornton Tomasetti CORE studio&rsquo;s platform for running Grasshopper on the web, which drew material data from the open-source BHoM. Material quantities were multiplied by the embodied carbon of each material from environmental product declarations. A front end built in Vue added a second step: upload a Rhino model for a finer breakdown once the massing took shape.</p>
+      <p>The team&rsquo;s next ideas were quick comparisons of steel, concrete and timber structures, comparisons with algorithmically generated baseline models, and a grade based on embodied carbon standards.</p>
+    </section>
+
+    <dl class="facts">
+      <dt>Event</dt><dd>AEC Tech 2020 Hackathon (virtual), Thornton Tomasetti CORE studio</dd>
+      <dt>Prize</dt><dd>Best Overall Hack</dd>
+      <dt>Team</dt><dd>Andrew Swartzell (Pickard Chilton), Luke Gehron (Payette), Patryk Wozniczka (Entuitive), Emil Poulsen and Luke Lombardi (Thornton Tomasetti), Brittney Holmes (HMC Architects) and Chris Hazel (Ayers Saint Gross)</dd>
+      <dt>Tools</dt><dd>Grasshopper, Swarm, BHoM, Vue</dd>
+      <dt>Duration</dt><dd>October 2020</dd>
+      <dt>Status</dt><dd>Hackathon prototype</dd>
+    </dl>
+
+    <h2 style="margin-top:0">Drawings and images</h2>
+    <section class="gallery">
+      <figure class="wide">
+        <img src="img/design-stage.webp" width="1226" height="687" loading="lazy" alt="Moving the embodied carbon calculation earlier, when design changes cost less">
+        <figcaption>Moving the embodied carbon calculation earlier, when design changes cost less (EZ-EC team)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/calculation.webp" width="1358" height="676" loading="lazy" alt="The calculation: material quantity times embodied carbon per material gives the building&rsquo;s estimate">
+        <figcaption>The calculation: material quantity times embodied carbon per material gives the building&rsquo;s estimate (EZ-EC team)</figcaption>
+      </figure>
+      <figure>
+        <img src="img/structure-sketch.webp" width="504" height="385" loading="lazy" alt="Structure: gravity, seismic and foundations">
+        <figcaption>Structure: gravity, seismic and foundations (EZ-EC team)</figcaption>
+      </figure>
+      <figure>
+        <img src="img/facade-sketch.webp" width="493" height="386" loading="lazy" alt="Enclosure: fa&ccedil;ade, roof and walls">
+        <figcaption>Enclosure: fa&ccedil;ade, roof and walls (EZ-EC team)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/grasshopper.webp" width="1763" height="1016" loading="lazy" alt="The Grasshopper definition behind the app">
+        <figcaption>The Grasshopper definition behind the app (EZ-EC team)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/swarm-app.webp" width="2000" height="961" loading="lazy" alt="EZ-EC published on Swarm">
+        <figcaption>EZ-EC published on Swarm (EZ-EC team)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/model-designer.webp" width="1159" height="683" loading="lazy" alt="Embodied carbon model designer">
+        <figcaption>Embodied carbon model designer (EZ-EC team)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/model-viewer.webp" width="1145" height="684" loading="lazy" alt="Embodied carbon model viewer, for uploaded Rhino models">
+        <figcaption>Embodied carbon model viewer, for uploaded Rhino models (EZ-EC team)</figcaption>
+      </figure>
+      <figure>
+        <img src="img/web-app.webp" width="892" height="1387" loading="lazy" alt="Results by component">
+        <figcaption>Results by component (EZ-EC team)</figcaption>
+      </figure>
+      <figure>
+        <img src="img/future-grade.webp" width="450" height="476" loading="lazy" alt="Future addition: a grade based on embodied carbon standards">
+        <figcaption>Future addition: a grade based on embodied carbon standards (EZ-EC team)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/future-sankey.webp" width="1487" height="554" loading="lazy" alt="Future addition: comparing structural systems">
+        <figcaption>Future addition: comparing structural systems (EZ-EC team)</figcaption>
+      </figure>
+    </section>
+
+    <footer>&copy; 2020 Andrew J. Swartzell et al.</footer>
+  </div>
+  <script src="/assets/project.js?v=ec206888"></script>
+</body>
+</html>
