@@ -29,7 +29,7 @@ h1 {
 h1 span { color: var(--red); }
 
 .lead { margin: 40px 0 8px; text-align: center; }
-.lead img {
+.lead img, .lead video {
   display: inline-block;
   max-width: 100%;
   max-height: 78vh;
@@ -41,6 +41,8 @@ h1 span { color: var(--red); }
 
 .text { max-width: 680px; margin: 36px auto 40px; font-size: 1.05rem; }
 .text p { margin: 0 0 1.1em; }
+.text a, .gallery figcaption a { border-bottom: 1px solid var(--red); transition: color .15s; }
+.text a:hover, .gallery figcaption a:hover { color: var(--red); }
 
 .facts {
   max-width: 680px;
@@ -85,20 +87,6 @@ h2 {
 .gallery .wide img { max-height: 82vh; width: auto; max-width: 100%; margin: 0 auto; }
 .gallery .wide figcaption { text-align: center; }
 
-.pager {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 22px 0;
-  border-top: 1px solid var(--line);
-  margin-bottom: 40px;
-  font-size: .9rem;
-}
-.pager a { display: block; max-width: 48%; }
-.pager small { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.pager a:hover b { color: var(--red); }
-.pager b { font-weight: 600; transition: color .15s; }
-.pager .next { text-align: right; margin-left: auto; }
 
 footer { padding: 0 0 40px; color: var(--muted); font-size: .8rem; text-align: center; }
 
