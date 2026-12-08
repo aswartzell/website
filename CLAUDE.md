@@ -86,7 +86,7 @@ YEAR is the year the work was done, or the year it started for multi-year work.
   - **Bio:** third person, "more than two decades" of experience. Pickard Chilton is linked in the body text
     with a red underline.
   - **Résumé:** below the bio. Sections are Experience, Education, Honors, and Publications and writing.
-- **Résumé content:** no personal address, phone or email anywhere on the site. Project names in the résumé link to their pages.
+- **Résumé content:** no personal address, phone or email anywhere on the site. Project names in the résumé link to their pages; the Pickard Chilton list shows only projects that have a page (add one when its page is built).
   Academic projects are listed under their school. The Telepresence essay is under "Publications and writing",
   described as an essay, because it was not published.
 - **Copyright:** the footer on work done at Pickard Chilton reads `© YEAR Pickard Chilton`.
