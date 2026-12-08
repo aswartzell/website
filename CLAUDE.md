@@ -86,7 +86,8 @@ YEAR is the year the work was done, or the year it started for multi-year work.
   - **Bio:** third person, "more than two decades" of experience. Pickard Chilton is linked in the body text
     with a red underline.
   - **Résumé:** below the bio. Sections are Experience, Education, Honors, Talks, Hackathons, and Publications and writing.
-    Talks and hackathons come from the owner's own decks and repos; link a repo only when the owner says to.
+    Talks and hackathons come from the owner's own decks and repos. Hackathon pages link a repo in a "Code" fact
+    only when the owner has approved it (so far EZ-EC and GoRhinoGo); the résumé links to the pages, not to repos.
 - **Résumé content:** no personal address, phone or email anywhere on the site. Project names in the résumé link to their pages; the Pickard Chilton list shows only projects that have a page (add one when its page is built).
   Academic projects are listed under their school. The Telepresence essay is under "Publications and writing",
   described as an essay, because it was not published.
