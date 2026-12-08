@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fa&ccedil;ade Forecast &middot; 2021 &middot; Andrew J. Swartzell</title>
+  <meta name="description" content="A hackathon tool for estimating the embodied carbon of fa&ccedil;ade options, linking EC3 product data to fa&ccedil;ade assemblies in Grasshopper and exploring options with Colibri and Thread.">
+  <link rel="canonical" href="https://aswartzell.net/2021/facade-forecast/">
+  <meta property="og:title" content="Fa&ccedil;ade Forecast &middot; 2021">
+  <meta property="og:description" content="A hackathon tool for estimating the embodied carbon of fa&ccedil;ade options, linking EC3 product data to fa&ccedil;ade assemblies in Grasshopper and exploring options with Colibri and Thread.">
+  <meta property="og:image" content="https://aswartzell.net/2021/facade-forecast/video/poster.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/project.css?v=4012ee6a">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top">
+      <a href="/">aswartzell.net</a>
+      <span></span>
+    </nav>
+
+    <header class="intro">
+      <p class="eyebrow">AEC Tech Hackathon &middot; New York &middot; 2021</p>
+      <h1>Fa&ccedil;ade Forecast<span>.</span></h1>
+    </header>
+
+    <figure class="lead">
+      <video autoplay muted loop playsinline preload="auto" poster="video/poster.webp" width="1600" height="842" aria-label="Colibri steps through fa&ccedil;ade options in Grasshopper as the fa&ccedil;ade in Rhino changes">
+        <source src="video/demo.mp4" type="video/mp4">
+      </video>
+      <figcaption>Colibri stepping through fa&ccedil;ade options: type, wall height, and window height, width and spacing (Fa&ccedil;ade Forecast team)</figcaption>
+    </figure>
+
+    <section class="text">
+      <p>&ldquo;HOT or NOT? What&rsquo;s YOUR fa&ccedil;ade&rsquo;s global warming potential?&rdquo; Fa&ccedil;ade Forecast was built at the AEC Tech 2021 hackathon by Rob Otani, Elcin Ertugrul and Abhishek Bawiskar of Thornton Tomasetti&rsquo;s CORE studio and Andrew Swartzell of Pickard Chilton.</p>
+      <p>Its premise was that the enclosure is one of the few parts of a building where design decisions can reduce both operational and embodied carbon. The team set out to estimate the embodied carbon of fa&ccedil;ade options from conceptual through detailed design.</p>
+      <p>The EC3 database collects environmental product declarations from manufacturers product by product, while designers think in assemblies. Fa&ccedil;ade Forecast bridged that gap: a Grasshopper definition paired fa&ccedil;ade assemblies with product data from EC3, Colibri generated options across fa&ccedil;ade type, wall height and window size and spacing, and the results were visualized in Thread, CORE studio&rsquo;s web tool for exploring design options. Along the way the team weighed Grasshopper and ShapeDiver as the interface.</p>
+      <p>Next steps were to add assembly U-values so that embodied and operational carbon could be compared, a live connection to EC3, analysis of detailed Revit models, and cost comparison.</p>
+    </section>
+
+    <dl class="facts">
+      <dt>Event</dt><dd>AEC Tech 2021 Hackathon, Thornton Tomasetti CORE studio, New York</dd>
+      <dt>Team</dt><dd>Rob Otani, Elcin Ertugrul and Abhishek Bawiskar (Thornton Tomasetti CORE studio), and Andrew Swartzell (Pickard Chilton)</dd>
+      <dt>Tools</dt><dd>Grasshopper, Colibri, Thread, EC3</dd>
+      <dt>Status</dt><dd>Hackathon prototype</dd>
+    </dl>
+
+    <h2 style="margin-top:0">Drawings and images</h2>
+    <section class="gallery">
+      <figure class="wide">
+        <img src="img/data-connections.webp" width="1500" height="844" loading="lazy" alt="Data connections: EPDs from EC3, options from Colibri in Grasshopper, results in Thread">
+        <figcaption>Data connections: EPDs from EC3, options from Colibri in Grasshopper, results in Thread (Fa&ccedil;ade Forecast team)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/ec3-range.webp" width="1310" height="877" loading="lazy" alt="Reading the range of embodied carbon across EPDs in EC3">
+        <figcaption>Reading the range of embodied carbon across EPDs in EC3 (Fa&ccedil;ade Forecast team, from EC3)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/milestones.webp" width="1500" height="844" loading="lazy" alt="Milestones over the hackathon, from pitch to production">
+        <figcaption>Milestones over the hackathon, from pitch to production (Fa&ccedil;ade Forecast team)</figcaption>
+      </figure>
+    </section>
+
+    <footer>&copy; 2021 Andrew J. Swartzell et al.</footer>
+  </div>
+  <script src="/assets/project.js?v=ec206888"></script>
+</body>
+</html>
