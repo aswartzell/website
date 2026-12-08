@@ -40,13 +40,16 @@
       <p>Splice was built over a weekend at the AEC Tech 2016 hackathon by Andrew Swartzell, Francis Sebastian and Pierce Reynoldson. Its premise was to &ldquo;separate the BM from the I&rdquo;: to pull the information out of building information models for the people who run buildings. As Steven Wolf of Target put it at the 2010 AGC BIMForum, &ldquo;Models are nice, but facilities just wants the data.&rdquo;</p>
       <p>The team set out to build an open-standard platform for managing a building&rsquo;s assets. Geometry would be exported from IFC to OBJ and element data to CSV, tied together by each element&rsquo;s GUID, and loaded into a database and a viewer built in Unity. There an owner could walk or teleport through the building and search and edit its data without the original model or the software that made it.</p>
       <p>By the end of the weekend the team had a working pipeline from Revit rather than from IFC. Using the Revit API, it exported geometry as FBX and data as CSV, and the Unity viewer let people walk and teleport through the model and search and edit its data. A web version of the viewer was left for later.</p>
+      <p>In 2026 the viewer was ported to the browser with three.js, using the original model and element data. The <a href="https://aswartzell.github.io/splice/web/" rel="noopener" target="_blank">web version</a> lets people search the data, select elements in the model, orbit or walk through the building, and edit an element&rsquo;s data, the feature planned in 2016 but never built.</p>
     </section>
 
     <dl class="facts">
       <dt>Event</dt><dd>AEC Tech 2016 Hackathon, Thornton Tomasetti CORE studio</dd>
       <dt>Team</dt><dd>Andrew Swartzell (Pickard Chilton), Francis Sebastian (Microsol Resources) and Pierce Reynoldson (Skanska USA)</dd>
-      <dt>Tools</dt><dd>Revit API, Unity</dd>
-      <dt>Status</dt><dd>Hackathon prototype</dd>
+      <dt>Tools</dt><dd>Revit API, Unity; three.js for the 2026 web version</dd>
+      <dt>Code</dt><dd><a href="https://github.com/aswartzell/splice" rel="noopener" target="_blank">github.com/aswartzell/splice</a></dd>
+      <dt>Web demo</dt><dd><a href="https://aswartzell.github.io/splice/web/" rel="noopener" target="_blank">aswartzell.github.io/splice/web</a></dd>
+      <dt>Status</dt><dd>Hackathon prototype, ported to the web in 2026</dd>
     </dl>
 
     <h2 style="margin-top:0">Drawings and images</h2>
@@ -74,6 +77,10 @@
       <figure class="wide">
         <img src="img/built.webp" width="1798" height="1278" loading="lazy" alt="What the team built in a weekend, from Revit to a Unity viewer">
         <figcaption>What the team built in a weekend, from Revit to a Unity viewer (Splice team)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/web-version.webp" width="2000" height="1250" loading="lazy" alt="The 2026 web version, with an elevator selected and its data shown">
+        <figcaption>The 2026 web version, with an elevator selected and its data shown (AJS)</figcaption>
       </figure>
     </section>
 
