@@ -87,6 +87,8 @@ YEAR is the year the work was done, or the year it started for multi-year work.
     with a red underline.
   - **Résumé:** below the bio. Sections are Experience, Education, Credentials and memberships, Honors, Talks, Hackathons, Community,
     and Publications and writing. The role line under the name starts with "AIA, LEED AP".
+    The AIA and International Living Future Institute memberships show no year on purpose (the owner
+    prefers not to give them); don't ask for or add them.
     Talks and hackathons come from the owner's own decks and repos. Hackathon pages link a repo in a "Code" fact
     only when the owner has approved it (so far EZ-EC and GoRhinoGo); the résumé links to the pages, not to repos.
 - **Résumé content:** no personal address, phone or email anywhere on the site. Project names in the résumé link to their pages. The Pickard Chilton list also includes the projects named in Andrew's bio on pickardchilton.com; those without a page here link to Pickard Chilton's project page (or are plain text if it has none) until a page is built.
