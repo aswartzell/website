@@ -38,6 +38,7 @@ h1 {
   line-height: 1.3;
   letter-spacing: .01em;
 }
+h1 .cred { font-weight: 300; font-size: .92rem; letter-spacing: 0; color: var(--muted); }
 .role { margin: 4px 0 1.6em; color: var(--muted); font-size: .92rem; line-height: 1.6; }
 .bio a { color: var(--fg); border-bottom: 1px solid var(--red); transition: color .15s; }
 .bio a:hover { color: var(--red); }

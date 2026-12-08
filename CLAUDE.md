@@ -86,7 +86,7 @@ YEAR is the year the work was done, or the year it started for multi-year work.
   - **Bio:** third person, "more than two decades" of experience. Pickard Chilton is linked in the body text
     with a red underline.
   - **Résumé:** below the bio. Sections are Experience, Education, Credentials and memberships, Honors, Talks, Hackathons, Community,
-    and Publications and writing. The role line under the name starts with "AIA, LEED AP".
+    and Publications and writing. The name is followed by ", AIA, LEED AP", small and muted (`h1 .cred`).
     The AIA and International Living Future Institute memberships show no year on purpose (the owner
     prefers not to give them); don't ask for or add them.
     Talks and hackathons come from the owner's own decks and repos. Hackathon pages link a repo in a "Code" fact
