@@ -35,16 +35,18 @@
     </figure>
 
     <section class="text">
-      <p>Mentat is a free web app for finding the hour when a group can meet. It began with a game night, where the hard part was finding a day everyone could come. The name and look come from the mentats of Frank Herbert&rsquo;s <em>Dune</em>, the human computers who weigh every variable; the app greets its users with &ldquo;A human computer weighs every calendar and names the hour when all may gather.&rdquo;</p>
+      <p>Mentat is a free web app for finding the hour when a group can meet. The name and look come from the mentats of Frank Herbert&rsquo;s <em>Dune</em>, the human computers who weigh every variable; the app greets its users with &ldquo;A human computer weighs every calendar and names the hour when all may gather.&rdquo;</p>
       <p>The organizer works through three tabs. <em>The Gathering</em> sets the plan: which days of the week, how far ahead to look, how long the session runs, and either fixed blocks or any start time within a range. <em>The Summoned</em> is a response tracker: each guest gets a personal link by text message, and each row shows whether they are not yet invited, waiting, answered or sharing their calendar, with buttons to invite, nudge or summon everyone still waiting in one group text. <em>Projections</em> ranks the blocks that suit the most people, shows a heatmap of how many are free in each slot, says who has yet to answer, and opens a pre-filled group text or Google Calendar event for the chosen time.</p>
       <p>Guests need no account. An invite opens a single screen with the plan and a grid of blocks to tap, and the answer goes back to the organizer as a link in a text message. Anyone who wants to can let Mentat check their Google Calendar, which reads only free/busy times and never event details, or share their calendar&rsquo;s free/busy with the organizer instead.</p>
       <p>Mentat is a static site with no server. Calendar data goes straight from Google to the browser, and plans, people and answers are kept in the browser&rsquo;s own storage. An organizer who signs in with Google can also keep a copy in a spreadsheet in their own Drive, with the ranked times, everyone&rsquo;s answers and the full grid, which Mentat rewrites as answers arrive. It can open only the sheets it makes and nothing else in the Drive. It is open source under the MIT license, and it is a fan-made tool not affiliated with the <em>Dune</em> rights holders.</p>
+      <p>It was written in collaboration with Claude Code, Anthropic&rsquo;s AI coding assistant. It is a single HTML page, stylesheet and script with no framework or build step, deployed to GitHub Pages by a short GitHub Actions workflow. Every change is a commit in the public repository.</p>
     </section>
 
     <dl class="facts">
       <dt>Type</dt><dd>Web app for scheduling a group</dd>
-      <dt>Tools</dt><dd>HTML, CSS and JavaScript with no framework; Google Calendar free/busy API; Google Sheets API; GitHub Pages</dd>
+      <dt>Tools</dt><dd>HTML, CSS and JavaScript with no framework; Google Calendar free/busy API; Google Sheets API (optional); GitHub Pages</dd>
       <dt>App</dt><dd><a href="https://aswartzell.github.io/mentat/" rel="noopener" target="_blank">aswartzell.github.io/mentat</a></dd>
+      <dt>About</dt><dd><a href="https://aswartzell.github.io/mentat/about.html" rel="noopener" target="_blank">How it works and why it&rsquo;s safe to use</a></dd>
       <dt>Code</dt><dd><a href="https://github.com/aswartzell/mentat" rel="noopener" target="_blank">github.com/aswartzell/mentat</a></dd>
       <dt>Status</dt><dd>Live; open source (MIT)</dd>
     </dl>
