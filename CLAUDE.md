@@ -93,7 +93,7 @@ YEAR is the year the work was done, or the year it started for multi-year work.
     only when the owner has approved it (so far EZ-EC and GoRhinoGo); the résumé links to the pages, not to repos.
 - **Résumé content:** no personal address, phone or email anywhere on the site. Project names in the résumé link to their pages. The Pickard Chilton list also includes the projects named in Andrew's bio on pickardchilton.com; those without a page here link to Pickard Chilton's project page (or are plain text if it has none) until a page is built.
   Academic projects are listed under their school. The Telepresence essay is under "Publications and writing",
-  described as an essay, because it was not published.
+  described as an essay, because it was not published. The Sound Space thesis book is listed there too, linking to its flipbook (`/2005/thesis/paper/`).
 - **Copyright:** the footer on work done at Pickard Chilton reads `© YEAR Pickard Chilton`.
   Group projects (a Team or "In collaboration with" line in the facts) read `© YEAR Andrew J. Swartzell et al.`
   Everything else reads `© YEAR Andrew J. Swartzell`. The homepage footer shows the current year via script.
