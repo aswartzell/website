@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentat &middot; 2026 &middot; Andrew J. Swartzell</title>
+  <meta name="description" content="A free web app that finds the hour when a group can meet: it reads everyone&rsquo;s Google Calendar free/busy, texts invites, tracks who has answered and ranks the times that suit the most people.">
+  <link rel="canonical" href="https://aswartzell.net/2026/mentat/">
+  <meta property="og:title" content="Mentat &middot; 2026">
+  <meta property="og:description" content="A free web app that finds the hour when a group can meet: it reads everyone&rsquo;s Google Calendar free/busy, texts invites, tracks who has answered and ranks the times that suit the most people.">
+  <meta property="og:image" content="https://aswartzell.net/2026/mentat/img/projections.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/project.css?v=bf86edf4">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top">
+      <a href="/">aswartzell.net</a>
+      <span></span>
+    </nav>
+
+    <header class="intro">
+      <p class="eyebrow">Web app &middot; GitHub Pages &middot; 2026</p>
+      <h1>Mentat<span>.</span></h1>
+    </header>
+
+    <figure class="lead">
+      <img src="img/projections.webp" width="1920" height="1145" alt="Projections: the best four-hour blocks ranked by how many people are free, each with buttons to text the group or add the event to Google Calendar">
+      <figcaption>Projections: the best blocks, ranked by how many people can come, with demo data (AJS)</figcaption>
+    </figure>
+
+    <section class="text">
+      <p>Mentat is a free web app for finding the hour when a group can meet. It began with a game night, where the hard part was finding a day everyone could come. The name and look come from the mentats of Frank Herbert&rsquo;s <em>Dune</em>, the human computers who weigh every variable; the app greets its users with &ldquo;A human computer weighs every calendar and names the hour when all may gather.&rdquo;</p>
+      <p>The organizer works through three tabs. <em>The Gathering</em> sets the plan: which days of the week, how far ahead to look, how long the session runs, and either fixed blocks or any start time within a range. <em>The Summoned</em> is a response tracker: each guest gets a personal link by text message, and each row shows whether they are not yet invited, waiting, answered or sharing their calendar, with buttons to invite, nudge or summon everyone still waiting in one group text. <em>Projections</em> ranks the blocks that suit the most people, shows a heatmap of how many are free in each slot, says who has yet to answer, and opens a pre-filled group text or Google Calendar event for the chosen time.</p>
+      <p>Guests need no account. An invite opens a single screen with the plan and a grid of blocks to tap, and the answer goes back to the organizer as a link in a text message. Anyone who wants to can let Mentat check their Google Calendar, which reads only free/busy times and never event details, or share their calendar&rsquo;s free/busy with the organizer instead.</p>
+      <p>Mentat is a static site with no server. Calendar data goes straight from Google to the browser, and plans, people and answers are kept in the browser&rsquo;s own storage. It is open source under the MIT license, and it is a fan-made tool not affiliated with the <em>Dune</em> rights holders.</p>
+    </section>
+
+    <dl class="facts">
+      <dt>Type</dt><dd>Web app for scheduling a group</dd>
+      <dt>Tools</dt><dd>HTML, CSS and JavaScript with no framework; Google Calendar free/busy API; GitHub Pages</dd>
+      <dt>App</dt><dd><a href="https://aswartzell.github.io/mentat/" rel="noopener" target="_blank">aswartzell.github.io/mentat</a></dd>
+      <dt>Code</dt><dd><a href="https://github.com/aswartzell/mentat" rel="noopener" target="_blank">github.com/aswartzell/mentat</a></dd>
+      <dt>Status</dt><dd>Live; open source (MIT)</dd>
+    </dl>
+
+    <h2 style="margin-top:0">Screens</h2>
+    <section class="gallery">
+      <figure class="wide">
+        <img src="img/gathering.webp" width="1920" height="1380" loading="lazy" alt="The Gathering: the plan&rsquo;s title, dates, days of the week, session length and start times, beside the organizer&rsquo;s own availability">
+        <figcaption>The Gathering: the plan, and the blocks the organizer could play (AJS)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/summoned.webp" width="1920" height="1470" loading="lazy" alt="The Summoned: five guests, three marked Answered and two Waiting, with Nudge and Summon buttons">
+        <figcaption>The Summoned: who has answered, who is still waiting, and one button to summon them (AJS)</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/heatmap.webp" width="1794" height="1020" loading="lazy" alt="Heatmap of how many people are free in each half hour across four weekends, with the times everyone is free in blue">
+        <figcaption>The heatmap across four weekends: the darker the slot, the more people are free, and blue means everyone is (AJS)</figcaption>
+      </figure>
+      <figure>
+        <img src="img/phone-invite.webp" width="1170" height="1992" loading="lazy" alt="A guest&rsquo;s invite on a phone: the plan, their name and the blocks to tap">
+        <figcaption>A guest&rsquo;s invite on a phone (AJS)</figcaption>
+      </figure>
+      <figure>
+        <img src="img/phone-projections.webp" width="1170" height="1992" loading="lazy" alt="Projections on a phone, with the tabs along the bottom">
+        <figcaption>Projections on a phone (AJS)</figcaption>
+      </figure>
+    </section>
+
+    <footer>&copy; 2026 Andrew J. Swartzell</footer>
+  </div>
+  <script src="/assets/project.js?v=ec206888"></script>
+</body>
+</html>
