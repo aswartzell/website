@@ -1,0 +1,4 @@
+# The original 2005 presentation, kept as it was: reachable from the thesis page, but left out of search results
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex"
+</IfModule>

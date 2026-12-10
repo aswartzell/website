@@ -37,6 +37,10 @@ h1 span { color: var(--red); }
   height: auto;
   vertical-align: top;
 }
+/* A video has no size until its poster or first frame loads, so it would push the text down (layout shift).
+   Its width/height attributes give the ratio. Set on the tag, --ar (the same ratio) keeps the height within 78vh
+   and --w (its width in px) stops it growing past its own size, as an image would. */
+.lead video { width: min(100%, calc(78vh * var(--ar, 16 / 9)), var(--w, 100%)); }
 .lead figcaption, .gallery figcaption { margin-top: 10px; font-size: .8rem; color: var(--muted); line-height: 1.5; }
 
 .text { max-width: 680px; margin: 36px auto 40px; font-size: 1.05rem; }

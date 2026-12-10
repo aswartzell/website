@@ -10,7 +10,7 @@ Every file in the repo is served as it is.
 - Do the work on a feature branch, show it (screenshots), then merge to `main` when asked.
 - Check the live site with `curl "https://aswartzell.net/<path>?t=$RANDOM"` after deploying.
   A check made in the first few seconds may still see the old version.
-- `.htaccess` holds the redirects for old WordPress URLs, a 410 for `wp-admin` and friends, the custom 404,
+- `.htaccess` sends `www.` and `/…/index.html` to the bare `https://aswartzell.net/…/` address (one URL per page), and holds the redirects for old WordPress URLs, a 410 for `wp-admin` and friends, the custom 404,
   caching headers, and 404s for `/.git`, `/tools`, `README.md` and `CLAUDE.md`.
 
 ## Merging when other sessions have changed `main`
@@ -62,6 +62,8 @@ YEAR/PROJECT/          One folder per project, e.g. 2008/iconic-project/
                        The 2009 Processing sketches ported to JS (city.js, runs in a Web Worker),
                        plus processing-source.zip. The project page runs one as its lead.
 tools/                 Helper scripts (not served)
+robots.txt, sitemap.xml  For search engines; sitemap.xml is written by tools/sitemap.py
+assets/og-image.jpg    1200×630 link-preview card for the homepage
 ```
 
 ## URLs
@@ -111,14 +113,16 @@ YEAR is the year the work was done, or the year it started for multi-year work.
 ### A new project page
 1. Make `YEAR/slug/` and copy the `index.html` of the existing project page closest to it.
    For example, `2007/eighth-avenue-place/` is a professional project and `2010/complex-phenomena/` is academic.
-2. Update `<title>`, the meta description, canonical and og tags, the eyebrow, the title, the text, the facts and the footer.
+2. Update `<title>`, the meta description, canonical and og tags, the JSON-LD block, the eyebrow, the title, the text, the facts and the footer.
+   See "Search and link previews" below.
 3. Put images in `img/` as WebP (see Images above). Gallery figures:
    - Landscape images (wider than 1.3:1) get `class="wide"`.
    - Portrait and square images pair up two per row.
    - A leftover single portrait or square image gets `class="solo"`.
    - Use `<h2>` inside the gallery to divide it into sections (see `2009/algorithmic-design-research/`).
 4. Link the new page from the résumé in `index.html`.
-5. Run `python3 tools/cachebust.py`, screenshot desktop (1280px) and phone (390px) widths, and check for console errors.
+5. Run `python3 tools/sitemap.py` (also after removing a page) and commit `sitemap.xml`.
+6. Run `python3 tools/cachebust.py`, screenshot desktop (1280px) and phone (390px) widths, and check for console errors.
 
 ### A paper or book as a flipbook
 1. Copy `2010/telepresence/` as a template: a landing page, a `paper/` folder and the PDF.
@@ -129,6 +133,22 @@ YEAR is the year the work was done, or the year it started for multi-year work.
 ### Files for an existing project
 Add images to the project's `img/` folder and a `<figure>` to its gallery. Put downloads (PDF, video) in the
 project folder and link them from the page. Encode videos as H.264/AAC MP4 with `-movflags +faststart` and a WebP poster.
+
+## Search and link previews
+
+Every page's `<head>` carries:
+- a unique `<title>` and a meta description of at most about 160 characters (longer ones are cut off in results);
+- `<link rel="canonical">` with the page's full `https://aswartzell.net/…/` URL;
+- `og:title`, `og:description`, `og:image` (absolute URL), `og:url` (= canonical), `og:type`, `og:site_name` and
+  `twitter:card` (`summary_large_image`). A page with no image of its own gets a 1200×630 text card in `img/og.jpg`
+  (see `2023/xrvz/`);
+- a JSON-LD block: a `BreadcrumbList` (aswartzell.net › Project › sub-page), and on project pages a `CreativeWork`
+  whose `creator` is the person `https://aswartzell.net/#person` for solo work, or `contributor` for group and
+  Pickard Chilton work (which also names Pickard Chilton as `copyrightHolder`). The homepage holds the full `Person`.
+
+Full-screen viewers with no visible title (model, simulation) have a visually hidden `<h1 class="vh">`.
+The original 2005 presentations (`webview/`, `immersive/`) send `X-Robots-Tag: noindex` from their own `.htaccess`.
+Lead videos carry `style="--ar: W / H; --w: Wpx"` so they take their space before they load (see `.lead video` in `project.css`).
 
 ## Testing
 

@@ -9,13 +9,59 @@
   <meta property="og:title" content="GoRhinoGo &middot; 2018">
   <meta property="og:description" content="A hackathon prototype that ran Rhino inside Unity, so people in VR headsets could model together and get analysis back from Grasshopper.">
   <meta property="og:image" content="https://aswartzell.net/2018/gorhinogo/img/team.webp">
+  <meta property="og:url" content="https://aswartzell.net/2018/gorhinogo/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Andrew J. Swartzell">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/project.css?v=bf86edf4">
+  <link rel="stylesheet" href="/assets/project.css?v=d27df672">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "aswartzell.net",
+            "item": "https://aswartzell.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "GoRhinoGo",
+            "item": "https://aswartzell.net/2018/gorhinogo/"
+          }
+        ]
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://aswartzell.net/2018/gorhinogo/#work",
+        "name": "GoRhinoGo",
+        "url": "https://aswartzell.net/2018/gorhinogo/",
+        "description": "A hackathon prototype that ran Rhino inside Unity, so people in VR headsets could model together and get analysis back from Grasshopper.",
+        "dateCreated": "2018",
+        "image": "https://aswartzell.net/2018/gorhinogo/img/team.webp",
+        "contributor": {
+          "@id": "https://aswartzell.net/#person"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://aswartzell.net/#person",
+        "name": "Andrew J. Swartzell",
+        "url": "https://aswartzell.net/"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="wrap">
@@ -30,7 +76,7 @@
     </header>
 
     <figure class="lead">
-      <video autoplay muted loop playsinline preload="auto" poster="video/poster.webp" width="976" height="480" aria-label="A box is moved among simple massing volumes while a view analysis updates on it">
+      <video autoplay muted loop playsinline preload="auto" poster="video/poster.webp" width="976" height="480" style="--ar: 976 / 480; --w: 976px" aria-label="A box is moved among simple massing volumes while a view analysis updates on it">
         <source src="video/analysis.mp4" type="video/mp4">
       </video>
       <figcaption>Analysis feedback: a horizontal radial view analysis updating as a volume moves (GoRhinoGo team)</figcaption>

@@ -9,6 +9,10 @@
   <meta property="og:title" content="Simulation &middot; Generating the Image of the City &middot; 2009">
   <meta property="og:description" content="The nine Processing sketches from Generating the Image of the City (2009), running in the browser.">
   <meta property="og:image" content="https://aswartzell.net/2009/generating-the-image-of-the-city/img/emergent.webp">
+  <meta property="og:url" content="https://aswartzell.net/2009/generating-the-image-of-the-city/simulation/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Andrew J. Swartzell">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -92,13 +96,51 @@
       .crumbs a:first-child, .crumbs .slash { display: none; }
       .crumbs .up::before { content: "\2190\00a0"; }
     }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "aswartzell.net",
+            "item": "https://aswartzell.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Generating the Image of the City",
+            "item": "https://aswartzell.net/2009/generating-the-image-of-the-city/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Simulation",
+            "item": "https://aswartzell.net/2009/generating-the-image-of-the-city/simulation/"
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://aswartzell.net/#person",
+        "name": "Andrew J. Swartzell",
+        "url": "https://aswartzell.net/"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <nav class="top">
     <div class="crumbs" aria-label="Breadcrumb"><a href="/">aswartzell.net</a><span class="slash" aria-hidden="true">/</span><a class="up" href="../">Generating the Image of the City</a></div>
     <span>Processing sketches &middot; 2009</span>
   </nav>
+  <h1 class="vh">Generating the Image of the City: simulation</h1>
   <div class="viewer">
     <canvas id="stage" aria-label="Agent-based city simulation. Click or tap to seed growth."></canvas>
     <details class="panel" id="panel" open>
