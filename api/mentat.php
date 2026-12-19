@@ -112,13 +112,18 @@ if ($budget['dayCount'] >= MAX_PER_DAY || $budget['monthCount'] >= MAX_PER_MONTH
     fail(429, 'Mentat has used up its showtime searches for now. Try again tomorrow.');
 }
 
-$query = http_build_query([
+// Google shows its showtimes box for "<film> showtimes" searched *from* a place, so turn the ZIP or
+// town into one of SerpApi's locations (its locations lookup is free and needs no key).
+$location = serpLocation($near, $dir);
+$params = [
     'engine' => 'google',
-    'q' => $film . ' showtimes near ' . $near,
+    'q' => $location ? $film . ' showtimes' : $film . ' showtimes near ' . $near,
     'hl' => 'en',
     'gl' => 'us',
     'api_key' => $key,
-]);
+];
+if ($location) $params['location'] = $location;
+$query = http_build_query($params);
 $upstream = getenv('MENTAT_UPSTREAM') ?: 'https://serpapi.com/search.json'; // tests point this at a fixture
 $ch = curl_init($upstream . '?' . $query);
 curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 25, CURLOPT_CONNECTTIMEOUT => 8]);
@@ -139,8 +144,34 @@ if (!is_array($data) || $status >= 400) {
 }
 
 $result = normalize($data, $film, $near, $now);
+if (!$result['shows']) {
+    // Say what Google did return, so an empty answer can be diagnosed (no key or personal data in here).
+    $result['diagnostic'] = [
+        'location' => $location,
+        'sections' => array_values(array_diff(array_keys($data), ['search_metadata', 'search_parameters', 'search_information'])),
+        'showtimesShape' => isset($data['showtimes'][0]) ? array_keys($data['showtimes'][0]) : null,
+        'firstTheaterShape' => isset($data['showtimes'][0]['theaters'][0]) ? array_keys($data['showtimes'][0]['theaters'][0]) : null,
+    ];
+}
 if ($cacheFile && $result['shows']) file_put_contents($cacheFile, json_encode($result, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), LOCK_EX);
 out(200, $result + ['cached' => false]);
+
+/** "06511" → "06511,Connecticut,United States" (cached for a month); '' if SerpApi doesn't know it. */
+function serpLocation($near, $dir) {
+    $file = $dir ? $dir . '/loc-' . sha1(mb_strtolower($near)) . '.txt' : '';
+    if ($file && is_file($file) && time() - filemtime($file) < 30 * 86400) return trim((string)file_get_contents($file));
+    $base = getenv('MENTAT_LOCATIONS') ?: 'https://serpapi.com/locations.json';
+    $ch = curl_init($base . '?' . http_build_query(['q' => $near, 'limit' => 5]));
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10, CURLOPT_CONNECTTIMEOUT => 5]);
+    $list = json_decode((string)curl_exec($ch), true);
+    curl_close($ch);
+    $name = '';
+    foreach (is_array($list) ? $list : [] as $loc) {
+        if (($loc['country_code'] ?? '') === 'US' && !empty($loc['canonical_name'])) { $name = $loc['canonical_name']; break; }
+    }
+    if ($file && is_array($list)) file_put_contents($file, $name, LOCK_EX);
+    return $name;
+}
 
 /** SerpApi's Google showtimes → one list of theaters and one list of showings. */
 function normalize(array $data, $film, $near, DateTime $now) {
