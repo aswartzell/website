@@ -65,6 +65,8 @@ tools/                 Helper scripts (not served)
 api/mentat.php         Showtimes proxy for Mentat (aswartzell.github.io/mentat). Its SerpApi key is in
                        mentat-config.php one folder above public_html, never in the repo; its cache and
                        search budget are in mentat-cache/ next to it. Test with `php -S` and MENTAT_UPSTREAM.
+api/mentat-status.php  Mentat plan status (cancelled or not). One JSON file per plan in mentat-cache/plans/,
+                       holding only a hash of the organizer's plan key, the status and when it changed.
 robots.txt, sitemap.xml  For search engines; sitemap.xml is written by tools/sitemap.py
 assets/og-image.jpg    1200×630 link-preview card for the homepage
 ```
