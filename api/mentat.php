@@ -1,0 +1,215 @@
+<?php
+/**
+ * Showtimes for Mentat (https://aswartzell.github.io/mentat/).
+ *
+ * GET /api/mentat.php?film=<title>&near=<ZIP or town>
+ *   → { film, near, fetchedAt, cached, theaters: [{name, address, distance}],
+ *       shows: [{date: "YYYY-MM-DD", time: <minutes after midnight>, theater: <index>, type}] }
+ * GET /api/mentat.php            → { ok, configured }  (health check, uses no searches)
+ *
+ * Showtimes come from Google's movie results through SerpApi (serpapi.com).
+ * The SerpApi key is NOT in this repo. It lives one folder above public_html, in
+ * mentat-config.php, which Hostinger's Git deploy never touches:
+ *
+ *   <?php return ['serpapi_key' => 'YOUR_KEY'];
+ *
+ * Results are cached for a few hours and live searches are capped per day and per
+ * month, so the free SerpApi plan (250 searches a month) isn't used up.
+ */
+
+const ALLOWED_ORIGINS = [
+    'https://aswartzell.github.io',
+    'http://localhost:8000',
+    'http://127.0.0.1:8000',
+];
+const CACHE_TTL = 6 * 3600;      // seconds a lookup is reused
+const MAX_PER_DAY = 20;          // live SerpApi searches per day
+const MAX_PER_MONTH = 230;       // stay under the free plan's 250
+const LOCAL_TZ = 'America/New_York';
+
+header('Content-Type: application/json; charset=utf-8');
+header('X-Robots-Tag: noindex');
+header('X-Content-Type-Options: nosniff');
+
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if ($origin !== '' && in_array($origin, ALLOWED_ORIGINS, true)) {
+    header('Access-Control-Allow-Origin: ' . $origin);
+    header('Vary: Origin');
+    header('Access-Control-Allow-Methods: GET, OPTIONS');
+    header('Access-Control-Max-Age: 86400');
+}
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') { http_response_code(204); exit; }
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') fail(405, 'Only GET is supported.');
+
+function out($code, $data) {
+    http_response_code($code);
+    echo json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    exit;
+}
+function fail($code, $msg) { out($code, ['error' => $msg]); }
+
+/** The folder above public_html, where the key and the cache live. */
+function privateDir() {
+    $root = rtrim($_SERVER['DOCUMENT_ROOT'] ?? '', '/');
+    return $root !== '' ? dirname($root) : dirname(__DIR__, 2);
+}
+function apiKey() {
+    $env = getenv('SERPAPI_KEY');
+    if ($env) return $env;
+    $file = privateDir() . '/mentat-config.php';
+    if (!is_file($file)) return '';
+    $cfg = include $file;
+    return is_array($cfg) ? trim((string)($cfg['serpapi_key'] ?? '')) : '';
+}
+function cacheDir() {
+    foreach ([privateDir() . '/mentat-cache', sys_get_temp_dir() . '/mentat-cache'] as $dir) {
+        if (is_dir($dir) || @mkdir($dir, 0700, true)) {
+            if (is_writable($dir)) return $dir;
+        }
+    }
+    return '';
+}
+
+$film = trim(preg_replace('/\s+/u', ' ', (string)($_GET['film'] ?? '')));
+$near = trim(preg_replace('/\s+/u', ' ', (string)($_GET['near'] ?? '')));
+
+if ($film === '' && $near === '') out(200, ['ok' => true, 'configured' => apiKey() !== '']);
+
+// Only Mentat's own pages may spend searches (a cached answer is served to anyone).
+if (!in_array($origin, ALLOWED_ORIGINS, true) && !in_array(originOfReferer(), ALLOWED_ORIGINS, true)) {
+    fail(403, 'This endpoint only answers Mentat.');
+}
+function originOfReferer() {
+    $r = parse_url($_SERVER['HTTP_REFERER'] ?? '');
+    if (empty($r['scheme']) || empty($r['host'])) return '';
+    return $r['scheme'] . '://' . $r['host'] . (isset($r['port']) ? ':' . $r['port'] : '');
+}
+
+if ($film === '' || mb_strlen($film) > 100) fail(400, 'Give the film title (up to 100 characters).');
+if ($near === '' || mb_strlen($near) > 60 || !preg_match('/^[\p{L}\p{N} ,.\'-]+$/u', $near)) {
+    fail(400, 'Give a ZIP code or town to search near.');
+}
+
+$dir = cacheDir();
+$cacheFile = $dir ? $dir . '/' . sha1(mb_strtolower($film) . '|' . mb_strtolower($near)) . '.json' : '';
+$cached = ($cacheFile && is_file($cacheFile)) ? json_decode((string)file_get_contents($cacheFile), true) : null;
+if ($cached && time() - filemtime($cacheFile) < CACHE_TTL) out(200, $cached + ['cached' => true]);
+
+$key = apiKey();
+if ($key === '') fail(503, 'Showtimes aren\'t set up yet: the SerpApi key is missing on the server.');
+
+// Search budget, counted in a small file next to the cache.
+$tz = new DateTimeZone(LOCAL_TZ);
+$now = new DateTime('now', $tz);
+$budgetFile = $dir ? $dir . '/budget.json' : '';
+$budget = ($budgetFile && is_file($budgetFile)) ? json_decode((string)file_get_contents($budgetFile), true) : [];
+$day = $now->format('Y-m-d');
+$month = $now->format('Y-m');
+if (($budget['day'] ?? '') !== $day) { $budget['day'] = $day; $budget['dayCount'] = 0; }
+if (($budget['month'] ?? '') !== $month) { $budget['month'] = $month; $budget['monthCount'] = 0; }
+if ($budget['dayCount'] >= MAX_PER_DAY || $budget['monthCount'] >= MAX_PER_MONTH) {
+    if ($cached) out(200, $cached + ['cached' => true, 'stale' => true]);
+    fail(429, 'Mentat has used up its showtime searches for now. Try again tomorrow.');
+}
+
+$query = http_build_query([
+    'engine' => 'google',
+    'q' => $film . ' showtimes near ' . $near,
+    'hl' => 'en',
+    'gl' => 'us',
+    'api_key' => $key,
+]);
+$upstream = getenv('MENTAT_UPSTREAM') ?: 'https://serpapi.com/search.json'; // tests point this at a fixture
+$ch = curl_init($upstream . '?' . $query);
+curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 25, CURLOPT_CONNECTTIMEOUT => 8]);
+$body = curl_exec($ch);
+$status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+curl_close($ch);
+
+$budget['dayCount']++;
+$budget['monthCount']++;
+if ($budgetFile) file_put_contents($budgetFile, json_encode($budget), LOCK_EX);
+
+$data = is_string($body) ? json_decode($body, true) : null;
+if (!is_array($data) || $status >= 400) {
+    if ($cached) out(200, $cached + ['cached' => true, 'stale' => true]);
+    $msg = is_array($data) && !empty($data['error']) ? $data['error'] : 'no answer';
+    error_log('mentat showtimes: SerpApi ' . $status . ': ' . $msg);
+    fail(502, 'The showtimes service didn\'t answer. Try again in a minute.');
+}
+
+$result = normalize($data, $film, $near, $now);
+if ($cacheFile && $result['shows']) file_put_contents($cacheFile, json_encode($result, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), LOCK_EX);
+out(200, $result + ['cached' => false]);
+
+/** SerpApi's Google showtimes → one list of theaters and one list of showings. */
+function normalize(array $data, $film, $near, DateTime $now) {
+    $theaters = [];
+    $index = [];
+    $shows = [];
+    $title = $data['knowledge_graph']['title'] ?? $film;
+    foreach ($data['showtimes'] ?? [] as $dayBlock) {
+        $date = parseDay($dayBlock['date'] ?? '', $dayBlock['day'] ?? '', $now);
+        if (!$date) continue;
+        foreach ($dayBlock['theaters'] ?? [] as $t) {
+            $name = trim((string)($t['name'] ?? ''));
+            if ($name === '') continue;
+            $id = mb_strtolower($name);
+            if (!isset($index[$id])) {
+                $index[$id] = count($theaters);
+                $theaters[] = [
+                    'name' => $name,
+                    'address' => trim((string)($t['address'] ?? '')),
+                    'distance' => trim((string)($t['distance'] ?? '')),
+                ];
+            }
+            foreach ($t['showing'] ?? [] as $showing) {
+                $type = trim((string)($showing['type'] ?? '')) ?: 'Standard';
+                foreach ((array)($showing['time'] ?? []) as $time) {
+                    $m = parseTime((string)$time);
+                    if ($m === null) continue;
+                    $shows[$date . '|' . $m . '|' . $index[$id] . '|' . $type] = [
+                        'date' => $date, 'time' => $m, 'theater' => $index[$id], 'type' => $type,
+                    ];
+                }
+            }
+        }
+    }
+    $shows = array_values($shows);
+    usort($shows, fn($a, $b) => [$a['date'], $a['time'], $a['theater']] <=> [$b['date'], $b['time'], $b['theater']]);
+    return [
+        'film' => $title,
+        'near' => $near,
+        'fetchedAt' => $now->format(DATE_ATOM),
+        'theaters' => $theaters,
+        'shows' => $shows,
+    ];
+}
+
+/** "Dec 19" / "Today" → "2026-12-19". Google leaves out the year, so pick the nearest one. */
+function parseDay($date, $day, DateTime $now) {
+    $label = mb_strtolower(trim($day));
+    if ($label === 'today') return $now->format('Y-m-d');
+    if ($label === 'tomorrow') return (clone $now)->modify('+1 day')->format('Y-m-d');
+    if (!preg_match('/([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})/', $date, $m)) return null;
+    $months = ['jan' => 1, 'feb' => 2, 'mar' => 3, 'apr' => 4, 'may' => 5, 'jun' => 6,
+               'jul' => 7, 'aug' => 8, 'sep' => 9, 'oct' => 10, 'nov' => 11, 'dec' => 12];
+    $mon = $months[strtolower($m[1])] ?? 0;
+    if (!$mon) return null;
+    $year = (int)$now->format('Y');
+    $d = DateTime::createFromFormat('!Y-n-j', "$year-$mon-{$m[2]}", $now->getTimezone());
+    if (!$d) return null;
+    if ($d < (clone $now)->modify('-60 days')) $d->modify('+1 year');
+    return $d->format('Y-m-d');
+}
+
+/** "7:00pm", "10:10 PM", "12:05am" → minutes after midnight. */
+function parseTime($s) {
+    if (!preg_match('/^\s*(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?\s*$/i', $s, $m)) return null;
+    $h = (int)$m[1];
+    $min = isset($m[2]) && $m[2] !== '' ? (int)$m[2] : 0;
+    if ($h < 1 || $h > 12 || $min > 59) return null;
+    $h %= 12;
+    if (strtolower($m[3]) === 'p') $h += 12;
+    return $h * 60 + $min;
+}

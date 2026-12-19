@@ -62,6 +62,9 @@ YEAR/PROJECT/          One folder per project, e.g. 2008/iconic-project/
                        The 2009 Processing sketches ported to JS (city.js, runs in a Web Worker),
                        plus processing-source.zip. The project page runs one as its lead.
 tools/                 Helper scripts (not served)
+api/mentat.php         Showtimes proxy for Mentat (aswartzell.github.io/mentat). Its SerpApi key is in
+                       mentat-config.php one folder above public_html, never in the repo; its cache and
+                       search budget are in mentat-cache/ next to it. Test with `php -S` and MENTAT_UPSTREAM.
 robots.txt, sitemap.xml  For search engines; sitemap.xml is written by tools/sitemap.py
 assets/og-image.jpg    1200×630 link-preview card for the homepage
 ```
