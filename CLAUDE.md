@@ -67,6 +67,8 @@ api/mentat.php         Showtimes proxy for Mentat (aswartzell.github.io/mentat).
                        search budget are in mentat-cache/ next to it. Test with `php -S` and MENTAT_UPSTREAM.
 api/mentat-status.php  Mentat plan status (cancelled or not). One JSON file per plan in mentat-cache/plans/,
                        holding only a hash of the organizer's plan key, the status and when it changed.
+api/mentat-link.php    Mentat short links: stores an invite's or reply's data under a 12-character ID in
+                       mentat-cache/links/ (deleted after 90 days), so texts carry …/mentat/#s/<id>.
 robots.txt, sitemap.xml  For search engines; sitemap.xml is written by tools/sitemap.py
 assets/og-image.jpg    1200×630 link-preview card for the homepage
 ```
