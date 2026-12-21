@@ -17,8 +17,9 @@ a { color: inherit; text-decoration: none; }
 .top a:hover { color: var(--fg); }
 .top .back { font-size: 1.1rem; line-height: 1; letter-spacing: 0; padding: 4px 12px 4px 0; }
 /* Project pages: the eyebrow sits in the top bar, centred; the < and right link line up with its first line */
-.top.has-eyebrow { display: grid; grid-template-columns: 2rem 1fr 2rem; align-items: baseline; gap: 16px; }
+.top.has-eyebrow { display: grid; grid-template-columns: 1rem 1fr 1rem; align-items: baseline; gap: 6px; }
 .top.has-eyebrow > :last-child { justify-self: end; }
+.top.has-eyebrow .back { padding-right: 0; }
 .top.has-eyebrow .eyebrow { margin: 0; text-align: center; line-height: 1.5; }
 .top.has-eyebrow + header.intro { padding-top: 12px; }
 @media (max-width: 760px) { .top.has-eyebrow + header.intro { padding-top: 8px; } }
