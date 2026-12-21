@@ -15,15 +15,18 @@ a { color: inherit; text-decoration: none; }
 .top a, .eyebrow { font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .top a { transition: color .15s; }
 .top a:hover { color: var(--fg); }
-.top .back { font-size: 1.1rem; line-height: 1; letter-spacing: 0; padding: 4px 12px 4px 0; }
-/* Project pages: the eyebrow sits in the top bar, centred; the < and right link line up with its first line */
-.top.has-eyebrow { display: grid; grid-template-columns: 1rem 1fr 1rem; align-items: baseline; gap: 6px; }
-.top.has-eyebrow > :last-child { justify-self: end; }
-.top.has-eyebrow .back { padding-right: 0; }
-.top.has-eyebrow .eyebrow { margin: 0; text-align: center; line-height: 1.5; }
-.top.has-eyebrow { padding-bottom: 0; }
-.top.has-eyebrow + header.intro { padding-top: 10px; }   /* about 10px between label and title, as before */
-@media (max-width: 760px) { .top.has-eyebrow + header.intro { padding-top: 10px; } }
+/* Project pages: one link back to the project's line in the résumé. The arrow sits at the left edge,
+   level with the label's first line, and the label stays centred on the page. Size and position match
+   the "← Project" link on full-screen sub-pages (e.g. 2009/generating-the-image-of-the-city/simulation/). */
+.top.has-eyebrow { display: block; padding: 18px 0 0; }
+.top .eyebrow-link {
+  display: grid; grid-template-columns: 1rem 1fr 1rem; column-gap: 6px; align-items: baseline;
+  font-size: .76rem; line-height: 1.6; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.eyebrow-link .eyebrow { margin: 0; text-align: center; color: inherit; }
+.top .eyebrow-link:hover { color: var(--fg); }
+.top.has-eyebrow + header.intro { padding-top: 10px; }   /* about 10px between label and title */
+@media (max-width: 700px) { .top.has-eyebrow { padding-top: 14px; margin: 0 -10px; } }   /* sub-pages: 14px down, 18px in */
 
 header.intro { padding: 56px 0 8px; text-align: center; }
 .eyebrow { margin: 0 0 10px; }

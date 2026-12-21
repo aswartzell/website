@@ -84,8 +84,10 @@ YEAR is the year the work was done, or the year it started for multi-year work.
   `--line #e4e2dd` and the accent `--red #b0242e`. Section labels are small uppercase, letter-spaced and muted,
   above a hairline rule. Content is 1080px wide and text columns are 680px.
 - **Project page layout:**
-  - a top bar with a `←` back link to the homepage on the left (`<a class="back" href="/" aria-label="Back to aswartzell.net">&larr;</a>`, since Dec 2026)
-  - an eyebrow line (`Firm or Program · Place · Year`), centred in the top bar level with the `<` (`<nav class="top has-eyebrow">`), with the title just below. The eyebrow links to the project's line in the résumé (`/#slug`, the `id` on its `<li>` in `index.html`); a new project page needs both.
+  - a top bar holding one link back to the project's line in the résumé (`/#slug`, the `id` on its `<li>` in `index.html`;
+    a new project page needs both): `<nav class="top has-eyebrow"><a class="eyebrow-link" href="/#slug">` with a `←` arrow
+    at the left and the eyebrow (`Firm or Program · Place · Year`) centred on the page; the title sits about 10px below.
+    The arrow's size and place match the `← Project` link on full-screen sub-pages.
   - an uppercase title ending in a red period: `<h1>Title<span>.</span></h1>`
   - a lead image and a few paragraphs of text
   - a facts list (`<dl class="facts">`: Program, Team, Architect of record, Duration, Status…)
