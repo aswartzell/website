@@ -100,6 +100,7 @@ footer {
 .cv .list { margin-left: 244px; }
 .cv a { border-bottom: 1px solid var(--red); transition: color .15s; }
 .cv a:hover { color: var(--red); }
+.cv li[id] { scroll-margin-top: 32px; }   /* project pages' eyebrow links land on their résumé line */
 .cv em { font-style: italic; }
 
 @media (max-width: 760px) {
