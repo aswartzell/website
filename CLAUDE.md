@@ -85,7 +85,7 @@ YEAR is the year the work was done, or the year it started for multi-year work.
   above a hairline rule. Content is 1080px wide and text columns are 680px.
 - **Project page layout:**
   - a top bar with a `<` back link to the homepage on the left (`<a class="back" href="/" aria-label="Back to aswartzell.net">&lt;</a>`, since Dec 2026)
-  - an eyebrow line (`Firm or Program · Place · Year`)
+  - an eyebrow line (`Firm or Program · Place · Year`), centred in the top bar level with the `<` (`<nav class="top has-eyebrow">`), with the title just below
   - an uppercase title ending in a red period: `<h1>Title<span>.</span></h1>`
   - a lead image and a few paragraphs of text
   - a facts list (`<dl class="facts">`: Program, Team, Architect of record, Duration, Status…)
