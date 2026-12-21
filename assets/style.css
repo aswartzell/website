@@ -28,6 +28,7 @@ a { color: inherit; text-decoration: none; }
   color: var(--muted);
 }
 .top a { transition: color .15s; }
+.top .links { display: flex; gap: 24px; }
 .top a:hover { color: var(--fg); }
 
 /* name and role */
