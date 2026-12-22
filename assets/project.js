@@ -10,6 +10,7 @@
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-modal', 'true');
   box.setAttribute('aria-label', 'Image viewer');
+  box.tabIndex = -1;
   box.innerHTML =
     '<div class="lb-track"></div>' +
     '<button type="button" class="lb-close" aria-label="Close">&times;</button>' +
@@ -51,7 +52,7 @@
     box.classList.add('open');
     document.documentElement.classList.add('lb-lock');
     go(n, false);
-    box.querySelector('.lb-close').focus({ preventScroll: true });
+    box.focus({ preventScroll: true });
   }
   function close() {
     box.classList.remove('open');
