@@ -106,20 +106,50 @@ h2 {
 
 footer { padding: 0 0 40px; color: var(--muted); font-size: .8rem; text-align: center; }
 
-/* lightbox */
+/* lightbox slideshow */
 .lb {
   position: fixed; inset: 0; z-index: 10;
-  display: none; align-items: center; justify-content: center;
+  display: none;
   background: rgba(255, 255, 255, .97);
-  padding: 48px 24px 64px;
+}
+.lb.open { display: block; }
+html.lb-lock { overflow: hidden; }
+.lb-track {
+  display: flex; height: 100%;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.lb-track::-webkit-scrollbar { display: none; }
+.lb-slide {
+  flex: 0 0 100%; height: 100%; margin: 0;
+  scroll-snap-align: center; scroll-snap-stop: always;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 48px 64px 64px; box-sizing: border-box;
   cursor: zoom-out;
 }
-.lb.open { display: flex; flex-direction: column; }
-.lb img { max-width: 100%; max-height: 100%; object-fit: contain; min-height: 0; }
-.lb p { margin: 14px 0 0; font-size: .85rem; color: var(--muted); text-align: center; }
+.lb-slide img { max-width: 100%; max-height: 100%; object-fit: contain; min-height: 0; cursor: default; }
+.lb-slide figcaption { margin: 14px 0 0; font-size: .85rem; color: var(--muted); text-align: center; max-width: 720px; }
 .lb button {
-  position: absolute; top: 14px; right: 18px;
-  border: 0; background: none; font: 300 2rem/1 "Poppins", sans-serif; color: var(--fg); cursor: pointer;
+  position: absolute;
+  border: 0; background: none; padding: 8px 12px;
+  font: 300 2rem/1 "Poppins", sans-serif; color: var(--fg); cursor: pointer;
+}
+.lb .lb-close { top: 6px; right: 8px; }
+.lb .lb-prev, .lb .lb-next { top: 50%; transform: translateY(-50%); font-size: 1.6rem; color: var(--muted); }
+.lb .lb-prev { left: 8px; }
+.lb .lb-next { right: 8px; }
+.lb .lb-prev:hover, .lb .lb-next:hover { color: var(--fg); }
+.lb-count {
+  position: absolute; left: 0; right: 0; bottom: 20px; text-align: center;
+  font-size: .76rem; letter-spacing: .1em; color: var(--muted);
+}
+.lb.single .lb-prev, .lb.single .lb-next, .lb.single .lb-count { display: none; }
+/* phones and tablets: swipe instead of arrow buttons */
+@media (hover: none) and (pointer: coarse) {
+  .lb .lb-prev, .lb .lb-next { display: none; }
+  .lb-slide { padding: 48px 16px 64px; }
 }
 
 @media (max-width: 760px) {

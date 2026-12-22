@@ -46,7 +46,7 @@ stale styles.
 index.html             Home: portrait, bio and résumé (links to every project page)
 assets/style.css       Home page and 404 styles
 assets/project.css     Shared styles for project pages
-assets/project.js      Lightbox for project-page images (click, arrows, Esc)
+assets/project.js      Lightbox slideshow for project-page images (swipe, arrow buttons and keys, Esc)
 assets/favicon.svg     "AJS" with a red bar; also apple-touch-icon.png and /favicon.ico
 404.html               Custom not-found page
 YEAR/PROJECT/          One folder per project, e.g. 2008/iconic-project/
